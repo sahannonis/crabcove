@@ -328,15 +328,15 @@ function build(){
 }
 
 /* ----- kabana ----- */
-const KX0=-2.25, KX1=10.25, KZ0=-8.5, KZ1=6.5, KCX=4, KCZ=-1, SLAB=.25, EAVE=2.95, PITCH=Math.tan(24*Math.PI/180);
-const HALF=6.25, OVH=.65, RIDGE=EAVE+HALF*PITCH;
+const KX0=-1.05, KX1=10.25, KZ0=-8.5, KZ1=6.5, KCX=4.6, KCZ=-1, SLAB=.25, EAVE=2.95, PITCH=Math.tan(24*Math.PI/180);
+const HALF=5.65, OVH=.65, RIDGE=EAVE+HALF*PITCH;
 const GX0=2.25, GX1=9.75, GZ0=-8.0, GZ1=-4.0, GY=SLAB+.18;
 let LAMP_LIGHTS = [], WATER = null;
 function roofY(x){ return RIDGE - Math.abs(x-KCX)*PITCH; }
 function buildKabana(){
   box('cement',12.5,SLAB,15,KCX,SLAB/2,KCZ);
   // posts
-  const xs=[-2.0,10.0], zs=[-8.2,-4.55,-0.9,2.75,6.2];
+  const xs=[KX0+.25,KX1-.25], zs=[-8.2,-4.55,-0.9,2.75,6.2];
   for(const x of xs) for(const z of zs){ cyl('rope',.13,.14,EAVE-SLAB,x,SLAB+(EAVE-SLAB)/2,z,12); blockCircle(x,z,.18); }
   // every pillar has a plant at its foot; most have a money plant climbing it (kept low where a painting hangs)
   for(const x of xs) for(const z of zs){
@@ -373,14 +373,14 @@ function buildKabana(){
     const m2=new THREE.Mesh(g,under); m2.receiveShadow=true; scene.add(m2);
   }
   // tables and chairs
-  const tables=[[0.6,-2.4,'coverBlack','crab'],[0.6,0.9,'coverRed','rice'],[0.6,4.2,'coverBlack','plant'],[7.6,-2.4,'coverRed','chicken'],[7.6,0.9,'coverRed','arrack'],[7.6,4.2,'coverBlack','plant'],[4.1,4.5,'coverRed','feast']];
+  const tables=[[1.6,-2.4,'coverBlack','crab'],[1.6,0.9,'coverRed','rice'],[1.6,4.2,'coverBlack','plant'],[7.6,-2.4,'coverRed','chicken'],[7.6,0.9,'coverRed','arrack'],[7.6,4.2,'coverBlack','plant'],[4.6,4.5,'coverRed','feast']];
   for(const [x,z,c,s] of tables) table(x,z,c,s);
   // lamps
-  const lamps=[[1.6,-2],[6.4,-2],[1.6,1.6],[6.4,1.6],[1.6,5],[6.4,5],[4,-5.5],[7.2,-6.2],[4,2.2]];
-  for(const [x,z] of lamps){ const y=x===4?3.5:3.2; const ry=roofY(x)-.05; cyl('cord',.006,.006,ry-y-.2,x,(ry+y+.2)/2,z,4); push('lamp',new THREE.SphereGeometry(.21,14,10).translate(x,y,z)); push('bulb',new THREE.SphereGeometry(.05,8,6).translate(x,y,z)); }
-  for(const [x,z] of [[1.6,0],[6.4,0],[5.5,-6],[4,4.4]]){ const L=new THREE.PointLight('#ffb066',0,15,2); L.position.set(x,3.0,z); scene.add(L); LAMP_LIGHTS.push(L); }
+  const lamps=[[2.5,-2],[6.8,-2],[2.5,1.6],[6.8,1.6],[2.5,5],[6.8,5],[4.6,-5.5],[7.2,-6.2],[4.6,2.2]];
+  for(const [x,z] of lamps){ const y=x===KCX?3.5:3.2; const ry=roofY(x)-.05; cyl('cord',.006,.006,ry-y-.2,x,(ry+y+.2)/2,z,4); push('lamp',new THREE.SphereGeometry(.21,14,10).translate(x,y,z)); push('bulb',new THREE.SphereGeometry(.05,8,6).translate(x,y,z)); }
+  for(const [x,z] of [[2.5,0],[6.8,0],[5.5,-6],[4.6,4.4]]){ const L=new THREE.PointLight('#ffb066',0,15,2); L.position.set(x,3.0,z); scene.add(L); LAMP_LIGHTS.push(L); }
   // doormat and vines at the front garden corner
-  box('tyre',.9,.02,.6,0.4,.01,7.0);
+  box('tyre',.9,.02,.6,1.4,.01,7.0);
   for(let i=0;i<Math.round(520*Q);i++){ const t=R(); const onPost=R()<.45;
     if(onPost) addLeaf(10.0+rr(-.35,.35), rr(.3,3.0), 6.2+rr(-.35,.35), rr(.22,.34), pick(PAL.vine));
     else addLeaf(rr(7.5,11.0), roofY(rr(7.5,11))-rr(-.1,.5)*1.2, 6.4+rr(0,1.4)*t, rr(.24,.36), pick(PAL.vine)); }
@@ -484,7 +484,7 @@ function buildGallery(){
   // slot 10: leaning at the side
   { const p=P[10], t=.15; if(p){ painting(p,9.05,GY+p.h/2*Math.cos(t),-6.0,-0.75,t); blockCircle(9.05,-6.0,.45); } }
   // slots 11-14: on the posts
-  [[-1.84,-4.55,1],[-1.84,-0.9,1],[9.84,-4.55,-1],[9.84,-0.9,-1]].forEach(([x,z,s],i)=>{ const p=P[i+11]; if(p) painting(p,x,2.15,z,s*Math.PI/2); });
+  [[KX0+.41,-4.55,1],[KX0+.41,-0.9,1],[9.84,-4.55,-1],[9.84,-0.9,-1]].forEach(([x,z,s],i)=>{ const p=P[i+11]; if(p) painting(p,x,2.15,z,s*Math.PI/2); });
   // pots along the platform edge, a tall plant in the corner, curtain, basin
   for(const z of [-7.3,-6.5,-5.7,-4.9]){ pot(2.55,z,.16,GY,false); for(let i=0;i<Math.round(16*Q)+6;i++) addLeaf(2.55+rr(-.2,.2),GY+rr(.35,.75),z+rr(-.2,.2),rr(.16,.24),pick(PAL.shrub)); }
   { const top=pot(9.5,-7.6,.2,GY,false); for(let i=0;i<Math.round(60*Q)+14;i++){ const a=R()*6.28,d=rr(0,.3); addLeaf(9.5+Math.cos(a)*d, top+rr(.1,1.1), -7.6+Math.sin(a)*d, rr(.22,.34), pick(PAL.shrub)); } blockCircle(9.5,-7.6,.3); }
@@ -708,8 +708,8 @@ function airPlant(x,z,drop){
 }
 function airPlants(){
   const bays=[-8.2,-4.55,-0.9,2.75,6.2];
-  for(const x of [-2.0,10.0]) for(let b=0;b<bays.length-1;b++){
-    const z0=bays[b]+.45, z1=bays[b+1]-.45, k=x<0?3:2;
+  for(const x of [KX0+.25,KX1-.25]) for(let b=0;b<bays.length-1;b++){
+    const z0=bays[b]+.45, z1=bays[b+1]-.45, k=x<KCX?3:2;
     for(let i=0;i<k;i++) airPlant(x+rr(-.05,.05), z0+(z1-z0)*(i+.5)/k+rr(-.15,.15), rr(.35,.9));
   }
 }
@@ -907,6 +907,7 @@ function collide(p){
   if(p.z>-27.3){ p.x=clamp(p.x,-11.8,10.45); p.z=Math.min(p.z,29.5); } else { p.x=clamp(p.x,-2.8,4.8); p.z=Math.max(p.z,-50.5); }
 }
 const yawTo = (fx,fz,tx,tz) => Math.atan2(-(tx-fx), -(tz-fz));
+let seated=false;
 const keys = {};
 let joy=null, look=null, anim=null, started=false, hoverP=null, mouse=null, lie=null, VIEW='walk', pendingWalk=null;
 
@@ -922,18 +923,55 @@ function lieDown(h){ endTour(); closePanel(); closeList(); const t=lieTarget(h);
 function getUp(){ if(!lie) return; const h=lie.h; lie=null; anim=null; me.x=h.x+.95; me.z=h.zM+1.2; collide(me); me.pitch=0; $('#hamcard').hidden=true; }
 $('#hUp').onclick=getUp;
 
+/* tap the ground to walk there */
+const GROUND=new THREE.Plane(new V3(0,1,0),0), _hit=new V3();
+let MARK=null;
+function tapWalk(cx,cy){
+  if(!started) return;
+  ndc.set(cx/innerWidth*2-1, -(cy/innerHeight)*2+1); ray.setFromCamera(ndc,camera);
+  let hit=null;
+  GROUND.constant=-SLAB; if(ray.ray.intersectPlane(GROUND,_hit) && floorY(_hit.x,_hit.z)>=SLAB) hit=_hit.clone();
+  if(!hit){ GROUND.constant=0; if(ray.ray.intersectPlane(GROUND,_hit)) hit=_hit.clone(); }
+  if(!hit) return;
+  const d=Math.hypot(hit.x-me.x,hit.z-me.z); if(d<.4 || d>30) return;
+  const t={x:hit.x,z:hit.z}; collide(t);
+  if(lie) getUp(); seated=false; endTour();
+  if(!MARK){ MARK=new THREE.Mesh(new THREE.RingGeometry(.16,.24,32), new THREE.MeshBasicMaterial({color:'#ff7a4d',transparent:true,depthWrite:false})); MARK.rotation.x=-Math.PI/2; MARK.renderOrder=4; scene.add(MARK); }
+  MARK.position.set(t.x,floorY(t.x,t.z)+.02,t.z); MARK.userData.t=1; MARK.visible=true;
+  const dd=Math.hypot(t.x-me.x,t.z-me.z);
+  flyTo(t.x,t.z,yawTo(me.x,me.z,t.x,t.z),0,clamp(dd/3.2,.6,3.2));
+}
+/* places: one tap to go there */
+const PLACES=[
+  {n:'Entrance', go:()=>goStop(0)},
+  {n:'Garden', go:()=>goStop(1)},
+  {n:'Hammock', go:()=>lieDown(HAMS[0])},
+  {n:'Kabana', go:()=>goStop(3)},
+  {n:'Take a seat', go:()=>sitDown()},
+  {n:'Gallery', go:()=>goStop(4)},
+  {n:'Back yard', go:()=>goStop(5)},
+  {n:'Mangroves', go:()=>goStop(6)},
+  {n:'Lagoon', go:()=>goStop(7)},
+];
+function goStop(i){ if(lie) getUp(); seated=false; closePanel(); closeList(); endTour(); const v=viewOf(STOPS[i]); flyTo(v[0],v[1],v[2],v[3],2.2); }
+function sitDown(){ if(lie) getUp(); closePanel(); closeList(); endTour(); seated=true; const sx=.55, sz=-2.02; flyTo(sx,sz,yawTo(sx,sz,2.4,-2.6),-.3,2.0); }
+function buildPlaces(){
+  $('#places').innerHTML = PLACES.map((p,i)=>`<button data-i="${i}">${p.n}</button>`).join('');
+  $('#places').querySelectorAll('button').forEach(b=>b.onclick=()=>{ PLACES[+b.dataset.i].go(); $('#places').querySelectorAll('button').forEach(x=>x.removeAttribute('aria-current')); b.setAttribute('aria-current','true'); });
+}
+
 /* ================= UI ================= */
 const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtPrice = p => p.price==null ? 'On request' : `${p.currency} ${Number(p.price).toLocaleString('en-US')}`;
 const ui = { tour:-1 };
 function showTour(i){
-  if(lie) getUp();
+  if(lie) getUp(); seated=false; $('#places').hidden=true;
   ui.tour=i; const s=STOPS[i]; $('#tourcard').hidden=false; $('#tTour').setAttribute('aria-pressed','true');
   $('#tStep').textContent=`Stop ${i+1} of ${STOPS.length}`; $('#tTitle').textContent=s.t; $('#tText').textContent=s.d;
   $('#tPrev').disabled = i===0; $('#tNext').textContent = i===STOPS.length-1 ? 'Back to the start' : 'Next stop';
   const v=viewOf(s); flyTo(v[0],v[1],v[2],v[3]);
 }
-function endTour(){ ui.tour=-1; $('#tourcard').hidden=true; $('#tTour').setAttribute('aria-pressed','false'); }
+function endTour(){ if(started && ui.tour>=0) $('#places').hidden=false; ui.tour=-1; $('#tourcard').hidden=true; $('#tTour').setAttribute('aria-pressed','false'); }
 $('#tNext').onclick=()=>showTour((ui.tour+1)%STOPS.length);
 $('#tPrev').onclick=()=>{ if(ui.tour>0) showTour(ui.tour-1); };
 $('#tEnd').onclick=endTour;
@@ -946,6 +984,7 @@ function openPanel(p){
   $('#pImg').src=artUrl(p); $('#pImg').alt='Placeholder for '+p.title; $('#pTitle').textContent=p.title; $('#pMed').textContent=p.medium;
   $('#pSize').textContent=p.size; $('#pPrice').textContent=fmtPrice(p); const st=$('#pStat'); st.textContent=p.status; st.classList.toggle('sold',p.status!=='Available');
   $('#pAbout').textContent=p.about; $('#pAbout').hidden=!p.about; setCall($('#pCall'),p);
+  const pn=$('#panel'); pn.classList.remove('reveal'); void pn.offsetWidth; pn.classList.add('reveal');
   $('#pNote').hidden=true; setEnq($('#pEnq'),$('#pNote'),p); $('#pPh').hidden=!!p.image; $('#panel').classList.add('open'); $('#panel').setAttribute('aria-hidden','false');
   PICK.forEach(m=>m.material.emissiveIntensity = m.userData.p===p ? .12 : 0);
 }
@@ -967,21 +1006,24 @@ function setEnq(a,note,p){
 }
 $('#pPage').onclick=()=>{ if(current) location.hash='art-'+current.id; };
 $('#pGo').onclick=()=>{ if(current) walkTo(current); };
-function walkTo(p){
+const narrow = () => innerWidth<=700;
+function walkTo(p,dur=2.0,done){
   if(!p.front) return;
-  if(lie) getUp();
+  if(lie) getUp(); seated=false;
   const wp=new V3(), wn=new V3(); p.front.getWorldPosition(wp); p.front.getWorldDirection(wn); wn.y=0; wn.normalize();
-  const dist = Math.max(1.6, p.h*2.0);
+  // on a phone the details sheet covers the lower part of the screen, so stand back a little and keep the painting high in view
+  const dist = Math.max(1.6, p.h*2.0) * (narrow()?1.35:1);
   const t={x:wp.x+wn.x*dist, z:wp.z+wn.z*dist}; collide(t);
-  const pitch=Math.atan2(wp.y-(floorY(t.x,t.z)+EYE), Math.hypot(wp.x-t.x,wp.z-t.z));
-  endTour(); flyTo(t.x,t.z,yawTo(t.x,t.z,wp.x,wp.z),pitch,2.0);
+  let pitch=Math.atan2(wp.y-(floorY(t.x,t.z)+EYE), Math.hypot(wp.x-t.x,wp.z-t.z)); if(narrow()) pitch-=.38;
+  endTour(); flyTo(t.x,t.z,yawTo(t.x,t.z,wp.x,wp.z),pitch,dur,done);
 }
+function focusPainting(p){ closePanel(); PICK.forEach(m=>m.material.emissiveIntensity = m.userData.p===p ? .14 : 0); walkTo(p,RM.matches?.01:1.25,()=>openPanel(p)); }
 function openList(){ closePanel(); $('#list').classList.add('open'); }
 function closeList(){ $('#list').classList.remove('open'); }
 $('#tList').onclick=()=> $('#list').classList.contains('open') ? closeList() : openList();
 $('#lClose').onclick=closeList;
 function fillList(){ $('#plist').innerHTML = FEATURED.map(p=>`<li><button data-id="${esc(p.id)}"><i style="background-image:url(${artUrl(p)})"></i><div>${esc(p.title)}<span>${esc(p.size)} · ${esc(fmtPrice(p))}</span></div></button></li>`).join('');
-  $('#plist').querySelectorAll('button').forEach(b=>b.onclick=()=>{ const p=ART.find(q=>q.id===b.dataset.id); closeList(); walkTo(p); setTimeout(()=>openPanel(p),1400); }); }
+  $('#plist').querySelectorAll('button').forEach(b=>b.onclick=()=>{ const p=ART.find(q=>q.id===b.dataset.id); closeList(); walkTo(p,1.8,()=>openPanel(p)); }); }
 function setMap(on){ $('#mapcard').hidden=!on; $('#tMap').setAttribute('aria-pressed',String(on)); try{ localStorage.setItem('cc-map',on?'1':'0'); }catch(e){} if(on) drawMap(); }
 $('#tMap').onclick=()=>setMap($('#mapcard').hidden);
 $('#mapX').onclick=()=>setMap(false);
@@ -1014,10 +1056,10 @@ function drawMapBg(){ const W=mapC.width, H=mapC.height, k=W/430;
     bld(290,40,120,100,'#c9c5bc','#a9a49a'); bld(290,220,120,100,'#f4f1ea','#d4cfc5');
     g.fillStyle='#2b2b2b'; g.fillRect(286,233,6,58); g.fillRect(286,62,6,20);
     // kabana roof: two metal halves, ridge, corrugation
-    g.fillStyle='rgba(0,0,0,.25)'; rr2(166,374,262,316,8); g.fill();
-    g.fillStyle='#cfd3d5'; rr2(158,366,137,316,8); g.fill(); g.fillStyle='#b5babd'; rr2(295,366,137,316,8); g.fill();
-    g.strokeStyle='rgba(255,255,255,.35)'; g.lineWidth=2; for(let y=376;y<680;y+=10){ g.beginPath(); g.moveTo(162,y); g.lineTo(428,y); g.stroke(); }
-    g.strokeStyle='#8a5a3a'; g.lineWidth=6; g.beginPath(); g.moveTo(295,366); g.lineTo(295,682); g.stroke();
+    g.fillStyle='rgba(0,0,0,.25)'; rr2(190,374,238,316,8); g.fill();
+    g.fillStyle='#cfd3d5'; rr2(182,366,125,316,8); g.fill(); g.fillStyle='#b5babd'; rr2(307,366,125,316,8); g.fill();
+    g.strokeStyle='rgba(255,255,255,.35)'; g.lineWidth=2; for(let y=376;y<680;y+=10){ g.beginPath(); g.moveTo(186,y); g.lineTo(428,y); g.stroke(); }
+    g.strokeStyle='#8a5a3a'; g.lineWidth=6; g.beginPath(); g.moveTo(307,366); g.lineTo(307,682); g.stroke();
     // right wall with creepers and the planting strip
     g.fillStyle='#8f8a80'; g.fillRect(424,0,6,1100); for(let y=10;y<1100;y+=13){ if(Math.random()<.75){ g.fillStyle=['#6aa632','#86bb3c','#4f8f2a'][y%3]; g.beginPath(); g.arc(421+Math.random()*4,y,4+Math.random()*3,0,7); g.fill(); } }
     // trees: round canopies with a lit edge
@@ -1029,7 +1071,7 @@ function drawMapBg(){ const W=mapC.width, H=mapC.height, k=W/430;
     for(const [x,y] of [[39,485],[39,585]]) tree(x,y,46,'#86b44f','#36652a');
     // labels
     const label=(t,x,y,col='#1d2a22')=>{ g.font='400 34px "Young Serif", Georgia, serif'; g.textAlign='center'; g.textBaseline='middle'; g.lineWidth=7; g.strokeStyle='rgba(255,255,255,.75)'; g.strokeText(t,x,y); g.fillStyle=col; g.fillText(t,x,y); };
-    label('Kabana',295,560); label('Gallery',350,420); label('Kitchen',350,270); label('Store',350,90); label('Garden',282,770); label('Shed',305,1066,'#f4f1ea');
+    label('Kabana',307,560); label('Gallery',350,420); label('Kitchen',350,270); label('Store',350,90); label('Garden',282,770); label('Shed',305,1066,'#f4f1ea');
     g.save(); g.translate(48,880); g.rotate(-Math.PI/2); label('Lane',0,0); g.restore();
     // the way to the lagoon at the back
     g.fillStyle='rgba(47,96,98,.95)'; rr2(170,6,130,40,20); g.fill(); g.font='600 26px Figtree, sans-serif'; g.fillStyle='#eaf6f3'; g.textAlign='center'; g.textBaseline='middle'; g.fillText('Lagoon ↑',235,27);
@@ -1145,38 +1187,45 @@ document.addEventListener('click',e=>{ const a=e.target.closest && e.target.clos
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
 function playEnter(morph){ const v=$('#aview'); v.classList.remove('enter','nomorph'); void v.offsetWidth; v.classList.add('enter'); if(!morph) v.classList.add('nomorph'); clearTimeout(playEnter.t); playEnter.t=setTimeout(()=>v.classList.remove('enter','nomorph'),1200); }
 function decoded(img){ return Promise.race([img.decode ? img.decode().catch(()=>{}) : Promise.resolve(), sleep(400)]); }
+function flip(fr,toEl,dur,src){
+  const tr=toEl.getBoundingClientRect(); if(!tr.width||!fr.width) return;
+  const o=document.createElement('img'); o.src=src||toEl.currentSrc||toEl.src; o.className='flipimg'; o.alt='';
+  Object.assign(o.style,{left:tr.left+'px',top:tr.top+'px',width:tr.width+'px',height:tr.height+'px'});
+  document.body.appendChild(o); toEl.style.opacity='0';
+  const sx=fr.width/tr.width, sy=fr.height/tr.height, dx=fr.left-tr.left, dy=fr.top-tr.top;
+  const an=o.animate([{transform:`translate(${dx}px,${dy}px) scale(${sx},${sy})`},{transform:'none'}],{duration:dur,easing:'cubic-bezier(.2,.8,.2,1)'});
+  const end=()=>{ toEl.style.opacity=''; o.remove(); }; an.onfinish=end; an.oncancel=end; setTimeout(end,dur+400);
+}
 function gridImg(id){ return $('#ggrid').querySelector(`a[href="#art-${CSS.escape(id)}"] img`); }
 async function route(){
   const h=location.hash.slice(1);
   const toArt = h.startsWith('art-') && ART.some(p=>p.id===h.slice(4));
-  const canVT = !!document.startViewTransition && !RM.matches;
-  // gallery (or another page) -> painting: the clicked picture grows into the big one
-  if(toArt && VIEW==='gallery' && canVT){
-    const id=h.slice(4), from = (lastArtImg && $('#gview').contains(lastArtImg)) ? lastArtImg : gridImg(id);
-    route.gs=$('#gview').scrollTop;
-    if(from) from.style.viewTransitionName='art-hero';
-    const t=document.startViewTransition(async()=>{
-      if(from) from.style.viewTransitionName='';
-      showView('art'); renderDetail(id); $('#aview').scrollTop=0; route.last=h;
-      $('#dImg').style.viewTransitionName = from ? 'art-hero' : ''; await decoded($('#dImg')); playEnter(!!from);
-    });
-    t.finished.finally(()=>{ $('#dImg').style.viewTransitionName=''; lastArtImg=null; });
+  const motion = !RM.matches;
+  // gallery -> painting: the clicked picture zooms from the grid into place, the page fades in behind it
+  if(toArt && VIEW==='gallery'){
+    const id=h.slice(4), from=(lastArtImg && $('#gview').contains(lastArtImg)) ? lastArtImg : gridImg(id);
+    const fr = from ? from.getBoundingClientRect() : null, ok = fr && fr.width>0 && fr.bottom>0 && fr.top<innerHeight;
+    route.gs=$('#gview').scrollTop; lastArtImg=null;
+    showView('art'); renderDetail(id); $('#aview').scrollTop=0; route.last=h;
+    const gv=$('#gview'); gv.hidden=false; gv.style.zIndex=19;
+    $('#aview').animate([{opacity:0},{opacity:1}],{duration:motion?300:180,easing:'ease-out'}).onfinish=()=>{ gv.hidden=true; gv.style.zIndex=''; };
+    playEnter(!(ok&&motion));
+    if(ok && motion){ await decoded($('#dImg')); flip(fr,$('#dImg'),560); }
     return;
   }
-  // painting -> gallery: the big picture shrinks back into its place in the grid
-  if(h==='gallery' && VIEW==='art' && canVT && dCur){
-    const id=dCur.id; $('#dImg').style.viewTransitionName='art-hero';
-    const t=document.startViewTransition(()=>{
-      $('#dImg').style.viewTransitionName='';
-      showView('gallery'); renderGallery(); route.last=h; document.title='Thushara Art Gallery';
-      const v=$('#gview'); v.scrollTop=route.gs||0; const to=gridImg(id);
-      if(to){ const r=to.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) to.scrollIntoView({block:'center'}); to.style.viewTransitionName='art-hero'; }
-    });
-    t.finished.finally(()=>{ const to=gridImg(id); if(to) to.style.viewTransitionName=''; });
+  // painting -> gallery: the picture shrinks back into its spot in the grid
+  if(h==='gallery' && VIEW==='art' && dCur){
+    const id=dCur.id, dImg=$('#dImg'), fr=dImg.getBoundingClientRect(), src=dImg.currentSrc||dImg.src;
+    showView('gallery'); renderGallery(); route.last=h; document.title='Thushara Art Gallery';
+    const gv=$('#gview'); gv.scrollTop=route.gs||0; const to=gridImg(id);
+    if(to){ const r=to.getBoundingClientRect(); if(r.bottom<60||r.top>innerHeight) to.scrollIntoView({block:'center'}); }
+    const av=$('#aview'); av.hidden=false; av.style.zIndex=21;
+    av.animate([{opacity:1},{opacity:0}],{duration:motion?220:160,easing:'ease-in'}).onfinish=()=>{ av.hidden=true; av.style.zIndex=''; };
+    if(to && motion) flip(fr,to,480,src);
     return;
   }
-  // painting -> next or previous painting: a soft crossfade, with the words rising in
-  if(toArt && VIEW==='art' && canVT){ const id=h.slice(4); document.startViewTransition(()=>{ renderDetail(id); $('#aview').scrollTop=0; route.last=h; playEnter(true); }); return; }
+  // painting -> next or previous painting
+  if(toArt && VIEW==='art'){ const id=h.slice(4); renderDetail(id); $('#aview').scrollTop=0; route.last=h; playEnter(false); return; }
   if(h==='gallery'){ const first=VIEW!=='gallery'; showView('gallery'); renderGallery(); if(first && h!==route.last) $('#gview').scrollTop=route.gs||0; route.last=h; document.title='Thushara Art Gallery'; return; }
   if(h==='menu'){ const first=VIEW!=='menu'; showView('menu'); renderMenu(); if(first) $('#mview').scrollTop=0; route.last=h; document.title='Menu · Crab Cove'; return; }
   if(toArt){ if(VIEW==='gallery') route.gs=$('#gview').scrollTop; showView('art'); renderDetail(h.slice(4)); $('#aview').scrollTop=0; route.last=h; if(!RM.matches) playEnter(false); return; }
@@ -1200,17 +1249,18 @@ function hitAt(cx,cy){ ndc.set(cx/innerWidth*2-1, -(cy/innerHeight)*2+1); ray.se
   if(!h || h.distance>14) return null; const u=h.object.userData; if(u.h && lie && lie.h===u.h) return null; return u.p ? {p:u.p} : u.menu ? {menu:true} : {h:u.h}; }
 canvas.addEventListener('pointerdown',e=>{
   if(!started) return; canvas.focus({preventScroll:true});
-  if(e.pointerType==='touch' && !joy && e.clientX<innerWidth*.45 && e.clientY>innerHeight*.4){ joy={id:e.pointerId,x0:e.clientX,y0:e.clientY,dx:0,dy:0}; const j=$('#joy'); j.style.left=e.clientX+'px'; j.style.top=e.clientY+'px'; j.hidden=false; j.firstChild.style.transform=''; canvas.setPointerCapture(e.pointerId); return; }
+  if(e.pointerType==='touch' && !joy && e.clientX<innerWidth*.45 && e.clientY>innerHeight*.4){ joy={id:e.pointerId,x0:e.clientX,y0:e.clientY,dx:0,dy:0,max:0,t0:performance.now()}; const j=$('#joy'); j.style.left=e.clientX+'px'; j.style.top=e.clientY+'px'; j.hidden=false; j.firstChild.style.transform=''; canvas.setPointerCapture(e.pointerId); return; }
   if(!look){ look={id:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,moved:false,touch:e.pointerType==='touch'}; canvas.setPointerCapture(e.pointerId); canvas.classList.add('dragging'); }
 });
 canvas.addEventListener('pointermove',e=>{
-  if(joy && e.pointerId===joy.id){ let dx=e.clientX-joy.x0, dy=e.clientY-joy.y0; const l=Math.hypot(dx,dy); if(l>48){ dx*=48/l; dy*=48/l; } joy.dx=dx/48; joy.dy=dy/48; $('#joy').firstChild.style.transform=`translate(${dx}px,${dy}px)`; return; }
+  if(joy && e.pointerId===joy.id){ let dx=e.clientX-joy.x0, dy=e.clientY-joy.y0; const l=Math.hypot(dx,dy); if(l>48){ dx*=48/l; dy*=48/l; } joy.dx=dx/48; joy.dy=dy/48; joy.max=Math.max(joy.max,Math.hypot(dx,dy)); $('#joy').firstChild.style.transform=`translate(${dx}px,${dy}px)`; return; }
   if(look && e.pointerId===look.id){ const s=look.touch?.0065:.0042; me.yaw-=(e.clientX-look.x)*s; me.pitch=clamp(me.pitch-(e.clientY-look.y)*s,-1.2,1.3); look.x=e.clientX; look.y=e.clientY; if(Math.hypot(e.clientX-look.sx,e.clientY-look.sy)>6){ look.moved=true; if(anim && !(lie && !lie.settled)) anim=null; } return; }
   if(e.pointerType==='mouse') mouse={x:e.clientX,y:e.clientY};
 });
 function endPointer(e){
-  if(joy && e.pointerId===joy.id){ joy=null; $('#joy').hidden=true; return; }
-  if(look && e.pointerId===look.id){ if(!look.moved){ const hit=hitAt(e.clientX,e.clientY); if(hit&&hit.p) openPanel(hit.p); else if(hit&&hit.menu) location.hash='menu'; else if(hit&&hit.h) lieDown(hit.h); } look=null; canvas.classList.remove('dragging'); }
+  if(joy && e.pointerId===joy.id){ const tap=joy.max<10 && performance.now()-joy.t0<450; joy=null; $('#joy').hidden=true;
+    if(tap){ const hit=hitAt(e.clientX,e.clientY); if(hit&&hit.p) focusPainting(hit.p); else if(hit&&hit.menu) location.hash='menu'; else if(hit&&hit.h) lieDown(hit.h); else tapWalk(e.clientX,e.clientY); } return; }
+  if(look && e.pointerId===look.id){ if(!look.moved){ const hit=hitAt(e.clientX,e.clientY); if(hit&&hit.p) focusPainting(hit.p); else if(hit&&hit.menu) location.hash='menu'; else if(hit&&hit.h) lieDown(hit.h); else tapWalk(e.clientX,e.clientY); } look=null; canvas.classList.remove('dragging'); }
 }
 canvas.addEventListener('pointerup',endPointer); canvas.addEventListener('pointercancel',endPointer);
 canvas.addEventListener('pointerleave',()=>{ mouse=null; $('#tip').hidden=true; });
@@ -1231,13 +1281,13 @@ function frame(){
     if(keys.ArrowLeft) me.yaw+=1.8*dt; if(keys.ArrowRight) me.yaw-=1.8*dt;
     if(joy){ f-=joy.dy; s+=joy.dx; }
     const mag=Math.hypot(f,s);
-    if(mag>.05){ if(lie) getUp();
+    if(mag>.05){ if(lie) getUp(); seated=false;
       if(mag>1){ f/=mag; s/=mag; } const sp=(keys.ShiftLeft||keys.ShiftRight)?4.2:2.3;
       const fx=-Math.sin(me.yaw), fz=-Math.cos(me.yaw), rx=Math.cos(me.yaw), rz=-Math.sin(me.yaw);
       me.x+=(fx*f+rx*s)*sp*dt; me.z+=(fz*f+rz*s)*sp*dt; collide(me); me.bob+=dt*sp*2.6; }
   }
   for(const h of HAMS){ const amp = lie && lie.h===h ? .085 : .028; h.ang=Math.sin(T_*1.9+h.ph)*amp; h.g.rotation.z=h.ang; }
-  let ty=floorY(me.x,me.z)+EYE, rate=10;
+  let ty=floorY(me.x,me.z)+(seated?1.2:EYE), rate=seated?4:10;
   if(lie){ const P=lieTarget(lie.h, lie.settled ? lie.h.ang : 0); ty=P.y; rate=4; if(lie.settled && !anim){ me.x=P.x; me.z=P.z; } }
   me.y+=(ty-me.y)*Math.min(1,dt*rate);
   camera.position.set(me.x, me.y+(lie?0:Math.sin(me.bob)*.02), me.z); camera.rotation.set(me.pitch, me.yaw, lie ? lie.h.ang*.6 : 0);
@@ -1246,6 +1296,7 @@ function frame(){
   if(FLAG){ const p=FLAG.geometry.attributes.position; for(let i=0;i<p.count;i++){ const x=p.getX(i); p.setZ(i,Math.sin(x*6-T_*3)*.04*(x+.45)); } p.needsUpdate=true; }
   if(WATER) WATER.material.normalMap.offset.set(T_*.004, T_*.002);
   updateButterflies(T_);
+  if(MARK && MARK.visible){ MARK.userData.t-=dt*1.1; MARK.material.opacity=Math.max(0,MARK.userData.t); MARK.scale.setScalar(1+(1-MARK.userData.t)*.6); if(MARK.userData.t<=0) MARK.visible=false; }
   if(mouse && !look && started){ const hit=hitAt(mouse.x,mouse.y), p=hit&&hit.p||null; if(p!==hoverP){ hoverP=p; PICK.forEach(m=>m.material.emissiveIntensity = (m.userData.p===p||m.userData.p===current) ? .12 : 0); }
     canvas.classList.toggle('hot',!!hit);
     const tip=$('#tip'); if(hit){ tip.hidden=false; tip.style.left=mouse.x+'px'; tip.style.top=mouse.y+'px'; tip.innerHTML = p ? `<b>${esc(p.title)}</b> · click to view` : hit.menu ? '<b>Menu</b> · click to open' : '<b>Hammock</b> · click to lie back'; } else tip.hidden=true; }
@@ -1262,19 +1313,19 @@ function ensure3D(){
     await Promise.race([document.fonts.ready, sleep(1500)]);
     $('#ldmsg').textContent='Hanging the hammocks…'; await sleep(30);
     await preloadFeatured();
-    build(); fillList(); drawMapBg(); setTime('sunset');
+    build(); fillList(); buildPlaces(); drawMapBg(); setTime('sunset');
     const v=viewOf(STOPS[0]); me.x=v[0]; me.z=v[1]; me.yaw=v[2]; me.pitch=v[3];
     renderer.compile(scene,camera);
     $('#loader').hidden=true;
-    $('#hint').textContent = isTouch ? 'Left thumb to walk · drag anywhere else to look · tap a painting or a hammock' : 'Drag to look around · W A S D or arrow keys to walk · Shift to walk faster · click a painting or a hammock';
-    $('#helpline').textContent = isTouch ? 'Left thumb: walk · drag: look · tap paintings and hammocks' : 'Drag to look · WASD to walk · Shift to run · click paintings and hammocks';
+    $('#hint').textContent = isTouch ? 'Tap the ground to walk there, drag to look around, or use the place buttons to jump straight to the garden, the hammocks, a table or the gallery.' : 'Click the ground to walk there, drag to look around, or use W A S D. The place buttons take you straight to the garden, the hammocks, a table or the gallery.';
+    $('#helpline').textContent = isTouch ? 'Tap the ground to walk there · drag to look · or pick a place below' : 'Click the ground to walk there · drag to look · WASD to walk · or pick a place below';
     requestAnimationFrame(frame);
   })().catch(err=>{ console.error(err); $('#ldmsg').textContent='This walkthrough needs a browser with 3D graphics turned on. The art gallery still works.'; });
   return built;
 }
-function begin(tour){ started=true; $('#intro').hidden=true; $('#hud').hidden=false; let mo=false; try{ mo=localStorage.getItem('cc-map')==='1'; }catch(e){} setMap(mo); $('#helpline').hidden=false; canvas.focus({preventScroll:true}); if(tour) showTour(0); setTimeout(()=>{ $('#helpline').hidden=true; },9000); }
+function begin(tour){ started=true; $('#intro').hidden=true; $('#hud').hidden=false; $('#places').hidden=false; let mo=false; try{ mo=localStorage.getItem('cc-map')==='1'; }catch(e){} setMap(mo); $('#helpline').hidden=false; canvas.focus({preventScroll:true}); if(tour) showTour(0); setTimeout(()=>{ $('#helpline').hidden=true; },9000); }
 $('#bWalk').onclick=()=>begin(false); $('#bTour').onclick=()=>begin(true);
 function applySite(){ if(SITE.hours) $('#introInfo').textContent='Open '+SITE.hours.split('\n')[0]; }
-window.CC = { setTime, showTour, begin, me, openPanel, get ART(){return ART;}, walkTo, flyTo, renderer, scene, camera, STOPS, viewOf, lieDown, getUp, HAMS, get anim(){return anim;}, set anim(v){anim=v;}, get lie(){return lie;}, get BUTTER(){return BUTTER;}, BF };
+window.CC = { PLACES, tapWalk, sitDown, get seated(){return seated;}, setTime, showTour, begin, me, openPanel, get ART(){return ART;}, walkTo, flyTo, renderer, scene, camera, STOPS, viewOf, lieDown, getUp, HAMS, get anim(){return anim;}, set anim(v){anim=v;}, get lie(){return lie;}, get BUTTER(){return BUTTER;}, BF };
 loadData().then(()=>{ applySite(); route(); }).catch(err=>{ console.error(err); $('#ldmsg').textContent='Could not load the site content. Please refresh.'; });
 }

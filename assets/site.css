@@ -132,10 +132,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--coral);outline-offs
 .dbuy{background:var(--mat);border-radius:12px;padding:14px 16px 16px;margin:0 0 14px}
 .dbuyline{margin:0 0 12px;font-size:15px;color:var(--gmute)}
 .dmore{margin-bottom:4px}
-/* painting open/close: the picture flies from the grid into place, then the words rise in */
-::view-transition-group(art-hero){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
-::view-transition-old(art-hero),::view-transition-new(art-hero){animation-duration:.6s;height:100%;object-fit:contain}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes popin{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 #aview.enter .dinfo>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
@@ -145,7 +141,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--coral);outline-offs
 #aview.enter .dinfo>:nth-child(5){animation-delay:.3s}
 #aview.enter .dinfo>:nth-child(n+6){animation-delay:.36s}
 #aview.enter.nomorph .dimg img{animation:popin .5s cubic-bezier(.2,.8,.2,1) both}
-@media (prefers-reduced-motion:reduce){#aview.enter .dinfo>*,#aview.enter.nomorph .dimg img{animation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@media (prefers-reduced-motion:reduce){#aview.enter .dinfo>*,#aview.enter.nomorph .dimg img{animation:none}}
 .gbtn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:10px;border:1px solid var(--gline);background:var(--card);color:var(--gink);font:500 16px/1 Figtree,system-ui,sans-serif;cursor:pointer;text-decoration:none}
 .gbtn.pri{background:var(--coral);border-color:var(--coral);color:#24100a;font-weight:600}
 .gbtn:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
@@ -219,3 +215,19 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--coral);outline-offs
 }
 @media (prefers-reduced-motion:reduce){.drawer{transition:none}.mapcard{animation:none}}
 @media (max-width:600px){.dnav a span{display:none}.dnav a{max-width:48%}.dnav a:last-child{text-align:right;justify-content:flex-end}}
+
+/* place buttons */
+.places{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:5;display:flex;gap:6px;max-width:min(900px,calc(100% - 24px));overflow-x:auto;padding:6px;border-radius:16px;background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);scrollbar-width:none;scroll-snap-type:x proximity}
+.places::-webkit-scrollbar{display:none}
+.places button{flex:none;scroll-snap-align:start;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.places button:hover{border-color:rgba(255,255,255,.4)}
+.places button[aria-current=true]{background:var(--coral);color:#24100a;border-color:var(--coral);font-weight:600}
+.places button:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.helpline{bottom:78px}.tourcard{bottom:78px}.mapcard{bottom:76px}
+/* painting zoom (works in every browser) */
+.flipimg{position:fixed;z-index:40;margin:0;transform-origin:0 0;pointer-events:none;box-shadow:0 22px 40px rgba(0,0,0,.35);will-change:transform}
+#panel.reveal img{animation:popin .5s cubic-bezier(.2,.8,.2,1) both}
+#panel.reveal h2,#panel.reveal .by,#panel.reveal .meta,#panel.reveal .about,#panel.reveal .row{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+#panel.reveal .by{animation-delay:.06s}#panel.reveal .meta{animation-delay:.12s}#panel.reveal .about{animation-delay:.18s}#panel.reveal .row{animation-delay:.24s}
+@media (max-width:700px){.places{bottom:8px;max-width:calc(100% - 16px);padding:5px}.places button{min-height:38px;padding:0 12px}.helpline{bottom:70px}.tourcard{bottom:70px}}
+@media (prefers-reduced-motion:reduce){#panel.reveal *{animation:none!important}}
