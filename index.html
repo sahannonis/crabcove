@@ -38,11 +38,14 @@
     <a class="btn" href="#menu">Menu</a>
     <a class="btn" href="#gallery">Gallery</a>
     <div class="seg" role="group" aria-label="Time of day"><button data-t="day" aria-pressed="false">Day</button><button data-t="sunset" aria-pressed="true">Sunset</button><button data-t="night" aria-pressed="false">Night</button></div>
-    <button class="btn" id="tMap" aria-pressed="true">Map</button>
+    <button class="btn" id="tMap" aria-pressed="false">Map</button>
   </nav>
 </header>
 
-<canvas id="map" width="248" height="636" aria-label="Map of the property. Click to jump to a spot." hidden></canvas>
+<div id="mapcard" class="mapcard" hidden>
+  <div class="maphead"><span>Tap the map to go there</span><button id="mapX" aria-label="Close the map">×</button></div>
+  <canvas id="map" width="320" height="819" aria-label="Map of the property. Click a spot to go there."></canvas>
+</div>
 <div id="helpline" class="helpline" hidden></div>
 <div id="tip" class="tip" hidden></div>
 <div id="joy" class="joy" hidden><i></i></div>

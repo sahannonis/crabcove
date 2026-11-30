@@ -982,26 +982,67 @@ $('#tList').onclick=()=> $('#list').classList.contains('open') ? closeList() : o
 $('#lClose').onclick=closeList;
 function fillList(){ $('#plist').innerHTML = FEATURED.map(p=>`<li><button data-id="${esc(p.id)}"><i style="background-image:url(${artUrl(p)})"></i><div>${esc(p.title)}<span>${esc(p.size)} · ${esc(fmtPrice(p))}</span></div></button></li>`).join('');
   $('#plist').querySelectorAll('button').forEach(b=>b.onclick=()=>{ const p=ART.find(q=>q.id===b.dataset.id); closeList(); walkTo(p); setTimeout(()=>openPanel(p),1400); }); }
-$('#tMap').onclick=()=>{ const m=$('#map'); m.hidden=!m.hidden; $('#tMap').setAttribute('aria-pressed',String(!m.hidden)); };
+function setMap(on){ $('#mapcard').hidden=!on; $('#tMap').setAttribute('aria-pressed',String(on)); try{ localStorage.setItem('cc-map',on?'1':'0'); }catch(e){} if(on) drawMap(); }
+$('#tMap').onclick=()=>setMap($('#mapcard').hidden);
+$('#mapX').onclick=()=>setMap(false);
 
 /* minimap */
 const mapC=$('#map'), mg=mapC.getContext('2d'); let mapBg=null;
 function drawMapBg(){ const W=mapC.width, H=mapC.height, k=W/430;
-  mapBg=cnv(W,H,(g)=>{ g.scale(k,k); g.fillStyle='#5a8737'; g.fillRect(0,0,430,1100); g.fillStyle='#a65b3c'; g.fillRect(0,0,430,706);
-    g.fillStyle='#78a046'; g.fillRect(180,706,250,154); g.fillStyle='#7a7a52'; g.fillRect(180,860,250,130); g.fillStyle='#2a2a2a'; g.fillRect(180,1030,250,70);
-    g.fillStyle='#8e9a5c'; g.fillRect(70,706,40,394);
-    g.fillStyle='#c9c4ba'; g.fillRect(170,380,250,300); g.fillStyle='#e6b48a'; g.fillRect(260,390,150,80);
-    g.fillStyle='#eae6dc'; g.fillRect(290,220,120,100); g.fillStyle='#b3b0a8'; g.fillRect(290,40,120,100);
-    g.fillStyle='#2f5a24'; for(const [x,y,r] of [[39,485,34],[39,585,32],[18,380,14],[18,410,13],[20,80,22],[15,190,20],[20,290,22]]){ g.beginPath(); g.arc(x,y,r,0,7); g.fill(); }
-    g.fillStyle='#d9412b'; g.fillRect(77,502,8,66); g.fillRect(-3,502,8,66);
-    g.fillStyle='#3d6a6a'; g.fillRect(190,0,90,6);
-    g.fillStyle='rgba(20,20,20,.85)'; g.font='600 26px Figtree, sans-serif'; g.textAlign='center'; g.fillText('Kabana',295,560); g.fillText('Kitchen',350,278); g.fillText('Store',350,98); g.fillText('Garden',305,790); g.fillText('Shed',305,1075); g.save(); g.translate(92,905); g.rotate(-Math.PI/2); g.fillText('Lane',0,0); g.restore();
-    g.strokeStyle='#cfcfcf'; g.lineWidth=7; g.beginPath(); g.moveTo(427,0); g.lineTo(427,1100); g.stroke(); }); }
-function drawMap(){ if(mapC.hidden) return; const W=mapC.width, k=W/430; mg.clearRect(0,0,W,mapC.height); mg.drawImage(mapBg,0,0);
-  const px=(me.x+10.75)/S*k, py=(me.z+27.5)/S*k; const fx=-Math.sin(me.yaw), fz=-Math.cos(me.yaw);
-  const cx=clamp(px,6,W-6), cy=clamp(py,6,mapC.height-6);
-  mg.fillStyle='rgba(255,122,77,.3)'; mg.beginPath(); mg.moveTo(cx,cy); const a=Math.atan2(fz,fx); mg.arc(cx,cy,40,a-.55,a+.55); mg.closePath(); mg.fill();
-  mg.fillStyle='#ff7a4d'; mg.strokeStyle='#fff'; mg.lineWidth=2.5; mg.beginPath(); mg.arc(cx,cy,7,0,7); mg.fill(); mg.stroke(); }
+  mapBg=cnv(W,H,(g)=>{
+    g.scale(k,k);
+    const rr2=(x,y,w,h,r)=>{ g.beginPath(); g.roundRect ? g.roundRect(x,y,w,h,r) : g.rect(x,y,w,h); };
+    const speck=(x,y,w,h,cols,n,s)=>{ for(let i=0;i<n;i++){ g.fillStyle=cols[i%cols.length]; g.globalAlpha=.35; g.beginPath(); g.arc(x+Math.random()*w,y+Math.random()*h,s*(.5+Math.random()),0,7); g.fill(); } g.globalAlpha=1; };
+    // red earth (back and middle)
+    g.fillStyle='#c98e6a'; g.fillRect(0,0,430,706); speck(0,0,430,706,['#d9a07c','#b97a58','#d6a787'],420,5);
+    // open yard: soft grass patches and the brick-edged bed
+    g.fillStyle='rgba(126,160,86,.55)'; for(const [x,y,r] of [[110,150,60],[180,260,48],[80,300,44],[150,90,40]]){ g.beginPath(); g.ellipse(x,y,r,r*.7,0,0,7); g.fill(); }
+    g.strokeStyle='#a5502f'; g.lineWidth=5; g.strokeRect(110,170,105,85); speck(114,174,97,77,['#5d8f35','#7fae3c'],30,5);
+    // grass lane, garden, low ground, shed
+    g.fillStyle='#8fb766'; g.fillRect(0,706,430,394); speck(0,706,430,394,['#a6c97a','#7aa552'],260,5);
+    g.setLineDash([14,12]); g.strokeStyle='#e8d7a6'; g.lineWidth=9; g.lineCap='round'; g.beginPath(); g.moveTo(90,1095); g.bezierCurveTo(92,950,86,800,120,700); g.bezierCurveTo(140,640,140,560,150,460); g.stroke(); g.setLineDash([]);
+    g.fillStyle='#a3c879'; g.fillRect(180,706,250,154);
+    g.fillStyle='#6e4a33'; g.beginPath(); g.ellipse(360,805,62,45,0,0,7); g.fill(); g.strokeStyle='#b5653f'; g.lineWidth=5; g.stroke();
+    for(let i=0;i<46;i++){ const a=Math.random()*6.28, d=Math.random()*52; g.fillStyle=['#e2453a','#f2b134','#ef6fa5','#ffffff'][i%4]; g.beginPath(); g.arc(360+Math.cos(a)*d,805+Math.sin(a)*d*.72,4.5,0,7); g.fill(); }
+    for(let x=200;x<420;x+=30){ g.fillStyle='#8a8a86'; g.beginPath(); g.arc(x,722,7,0,7); g.fill(); g.fillStyle='#4e8a2e'; g.beginPath(); g.arc(x,719,6,0,7); g.fill(); }
+    g.fillStyle='#b3b47f'; g.fillRect(180,860,250,130); speck(180,860,250,130,['#9a9a6a','#c2c08d'],60,6);
+    g.fillStyle='#3e403a'; g.fillRect(180,1030,250,70); g.strokeStyle='rgba(255,255,255,.08)'; g.lineWidth=3; for(let x=180;x<440;x+=16){ g.beginPath(); g.moveTo(x,1030); g.lineTo(x-40,1100); g.stroke(); }
+    // banana plants down the lane
+    for(let y=730;y<1090;y+=46){ g.fillStyle='#5c9a34'; for(let i=0;i<5;i++){ const a=i*1.26; g.beginPath(); g.ellipse(12+Math.cos(a)*9,y+Math.sin(a)*9,11,4,a,0,7); g.fill(); } }
+    // buildings with soft shadows
+    const bld=(x,y,w,hh,fill,edge)=>{ g.fillStyle='rgba(0,0,0,.22)'; rr2(x+8,y+9,w,hh,6); g.fill(); g.fillStyle=fill; rr2(x,y,w,hh,6); g.fill(); g.strokeStyle=edge; g.lineWidth=4; g.stroke(); };
+    bld(290,40,120,100,'#c9c5bc','#a9a49a'); bld(290,220,120,100,'#f4f1ea','#d4cfc5');
+    g.fillStyle='#2b2b2b'; g.fillRect(286,233,6,58); g.fillRect(286,62,6,20);
+    // kabana roof: two metal halves, ridge, corrugation
+    g.fillStyle='rgba(0,0,0,.25)'; rr2(166,374,262,316,8); g.fill();
+    g.fillStyle='#cfd3d5'; rr2(158,366,137,316,8); g.fill(); g.fillStyle='#b5babd'; rr2(295,366,137,316,8); g.fill();
+    g.strokeStyle='rgba(255,255,255,.35)'; g.lineWidth=2; for(let y=376;y<680;y+=10){ g.beginPath(); g.moveTo(162,y); g.lineTo(428,y); g.stroke(); }
+    g.strokeStyle='#8a5a3a'; g.lineWidth=6; g.beginPath(); g.moveTo(295,366); g.lineTo(295,682); g.stroke();
+    // right wall with creepers and the planting strip
+    g.fillStyle='#8f8a80'; g.fillRect(424,0,6,1100); for(let y=10;y<1100;y+=13){ if(Math.random()<.75){ g.fillStyle=['#6aa632','#86bb3c','#4f8f2a'][y%3]; g.beginPath(); g.arc(421+Math.random()*4,y,4+Math.random()*3,0,7); g.fill(); } }
+    // trees: round canopies with a lit edge
+    const tree=(x,y,r,c1,c2)=>{ g.fillStyle='rgba(0,0,0,.25)'; g.beginPath(); g.arc(x+r*.18,y+r*.22,r,0,7); g.fill(); const gr=g.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r); gr.addColorStop(0,c1); gr.addColorStop(1,c2); g.fillStyle=gr; g.beginPath(); g.arc(x,y,r,0,7); g.fill(); };
+    for(const [x,y,r] of [[17,70,40],[13,178,36],[17,286,38]]) tree(x,y,r,'#9cc75e','#4d7d2c');
+    for(const [x,y] of [[18,380],[21,412]]) tree(x,y,22,'#5f8f45','#2f5a24');
+    // hammocks between the two big trees, then the trees over them
+    for(const x of [79,8]){ const gr=g.createLinearGradient(x-7,0,x+7,0); ['#d9412b','#f2b134','#2a7f8f','#f6efe2','#7a3d8c'].forEach((c,i,a)=>gr.addColorStop(i/(a.length-1),c)); g.fillStyle=gr; rr2(x-7,510,14,52,7); g.fill(); }
+    for(const [x,y] of [[39,485],[39,585]]) tree(x,y,46,'#86b44f','#36652a');
+    // labels
+    const label=(t,x,y,col='#1d2a22')=>{ g.font='400 34px "Young Serif", Georgia, serif'; g.textAlign='center'; g.textBaseline='middle'; g.lineWidth=7; g.strokeStyle='rgba(255,255,255,.75)'; g.strokeText(t,x,y); g.fillStyle=col; g.fillText(t,x,y); };
+    label('Kabana',295,560); label('Gallery',350,420); label('Kitchen',350,270); label('Store',350,90); label('Garden',282,770); label('Shed',305,1066,'#f4f1ea');
+    g.save(); g.translate(48,880); g.rotate(-Math.PI/2); label('Lane',0,0); g.restore();
+    // the way to the lagoon at the back
+    g.fillStyle='rgba(47,96,98,.95)'; rr2(170,6,130,40,20); g.fill(); g.font='600 26px Figtree, sans-serif'; g.fillStyle='#eaf6f3'; g.textAlign='center'; g.textBaseline='middle'; g.fillText('Lagoon ↑',235,27);
+    g.strokeStyle='rgba(255,255,255,.55)'; g.lineWidth=4; rr2(2,2,426,1096,18); g.stroke();
+  }); }
+function drawMap(){ if($('#mapcard').hidden || !mapBg) return; const W=mapC.width, H=mapC.height, k=W/430; mg.clearRect(0,0,W,H);
+  mg.save(); mg.beginPath(); mg.roundRect ? mg.roundRect(0,0,W,H,18*k) : mg.rect(0,0,W,H); mg.clip(); mg.drawImage(mapBg,0,0); mg.restore();
+  const px=(me.x+10.75)/S*k, py=(me.z+27.5)/S*k; const cx=clamp(px,10,W-10), cy=clamp(py,10,H-10);
+  const a=Math.atan2(-Math.cos(me.yaw), -Math.sin(me.yaw)), R=70*k;
+  const gr=mg.createRadialGradient(cx,cy,0,cx,cy,R); gr.addColorStop(0,'rgba(255,122,77,.55)'); gr.addColorStop(1,'rgba(255,122,77,0)');
+  mg.fillStyle=gr; mg.beginPath(); mg.moveTo(cx,cy); mg.arc(cx,cy,R,a-.6,a+.6); mg.closePath(); mg.fill();
+  mg.fillStyle='rgba(0,0,0,.3)'; mg.beginPath(); mg.arc(cx+1.5,cy+2,11*k+2,0,7); mg.fill();
+  mg.fillStyle='#ff7a4d'; mg.strokeStyle='#fff'; mg.lineWidth=3; mg.beginPath(); mg.arc(cx,cy,11*k+2,0,7); mg.fill(); mg.stroke(); }
 mapC.addEventListener('click',e=>{ const r=mapC.getBoundingClientRect(); const px=(e.clientX-r.left)/r.width*430, py=(e.clientY-r.top)/r.height*1100; const t={x:PX(px),z:PZ(py)}; collide(t); if(lie) getUp(); endTour(); flyTo(t.x,t.z,me.yaw,0,1.4); });
 
 /* ================= GALLERY PAGES ================= */
@@ -1231,7 +1272,7 @@ function ensure3D(){
   })().catch(err=>{ console.error(err); $('#ldmsg').textContent='This walkthrough needs a browser with 3D graphics turned on. The art gallery still works.'; });
   return built;
 }
-function begin(tour){ started=true; $('#intro').hidden=true; $('#hud').hidden=false; $('#map').hidden=false; $('#helpline').hidden=false; canvas.focus({preventScroll:true}); if(tour) showTour(0); setTimeout(()=>{ $('#helpline').hidden=true; },9000); }
+function begin(tour){ started=true; $('#intro').hidden=true; $('#hud').hidden=false; let mo=false; try{ mo=localStorage.getItem('cc-map')==='1'; }catch(e){} setMap(mo); $('#helpline').hidden=false; canvas.focus({preventScroll:true}); if(tour) showTour(0); setTimeout(()=>{ $('#helpline').hidden=true; },9000); }
 $('#bWalk').onclick=()=>begin(false); $('#bTour').onclick=()=>begin(true);
 function applySite(){ if(SITE.hours) $('#introInfo').textContent='Open '+SITE.hours.split('\n')[0]; }
 window.CC = { setTime, showTour, begin, me, openPanel, get ART(){return ART;}, walkTo, flyTo, renderer, scene, camera, STOPS, viewOf, lieDown, getUp, HAMS, get anim(){return anim;}, set anim(v){anim=v;}, get lie(){return lie;}, get BUTTER(){return BUTTER;}, BF };

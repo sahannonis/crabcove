@@ -27,7 +27,11 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--coral);outline-offs
 .seg{display:flex;background:var(--glass);border:1px solid var(--line);border-radius:10px;padding:3px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .seg button{border:0;background:none;min-height:32px;padding:0 11px;border-radius:7px;color:var(--mute)}
 .seg button[aria-pressed=true]{background:var(--coral);color:#24100a;font-weight:600}
-#map{position:fixed;right:12px;bottom:12px;width:124px;height:318px;border-radius:12px;border:1px solid var(--line);background:var(--glass2);z-index:4;cursor:crosshair}
+.mapcard{position:fixed;right:12px;bottom:12px;z-index:4;width:168px;padding:6px;border-radius:16px;border:1px solid var(--line);background:var(--glass2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 14px 30px rgba(0,0,0,.35);animation:mapin .3s ease both}
+@keyframes mapin{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.maphead{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 2px 6px 6px;font-size:12px;color:var(--mute)}
+.maphead button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);font-size:17px;line-height:1;cursor:pointer}
+#map{display:block;width:100%;height:auto;border-radius:11px;cursor:pointer}
 .helpline{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);font-size:13px;color:var(--mute);background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:6px 14px;z-index:3;white-space:nowrap;pointer-events:none}
 .tip{position:fixed;z-index:6;pointer-events:none;background:var(--glass2);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:13px;transform:translate(14px,14px);white-space:nowrap}
 .tip b{font-weight:600}
@@ -207,11 +211,11 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--coral);outline-offs
  .brand b{font-size:16px}.brand span{font-size:11px}
  .tools{justify-content:flex-start}
  .btn{min-height:38px;padding:0 11px}
- #map{width:88px;height:226px;top:auto;bottom:auto;right:8px;top:118px}
+ .mapcard{width:118px;bottom:auto;top:168px;right:8px;padding:5px}.maphead span{display:none}.maphead{justify-content:flex-end;padding-bottom:4px}
  .drawer{top:auto;left:8px;right:8px;bottom:8px;width:auto;max-height:72vh;transform:translateY(calc(100% + 24px))}
- .helpline{bottom:8px;font-size:12px}
+ .helpline{bottom:8px;font-size:12px;white-space:normal;text-align:center;width:calc(100% - 24px)}
  .tourcard{bottom:44px}
  .intro{align-items:flex-end;background:linear-gradient(0deg,rgba(8,12,10,.9) 0%,rgba(8,12,10,.55) 55%,rgba(8,12,10,0) 85%)}
 }
-@media (prefers-reduced-motion:reduce){.drawer{transition:none}}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}.mapcard{animation:none}}
 @media (max-width:600px){.dnav a span{display:none}.dnav a{max-width:48%}.dnav a:last-child{text-align:right;justify-content:flex-end}}
