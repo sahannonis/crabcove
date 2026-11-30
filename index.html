@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Crab Cove · Restaurant and Thushara Art Gallery</title>
+<meta name="description" content="Walk through Crab Cove in 3D, see the menu, and browse original acrylic paintings at Thushara Art Gallery.">
+<meta property="og:title" content="Crab Cove · Restaurant and Thushara Art Gallery">
+<meta property="og:description" content="Walk through Crab Cove in 3D, see the menu, and browse original paintings.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="3D walkthrough of Crab Cove and Thushara Art Gallery"></canvas>
+
+<div id="loader" class="loader"><div><b>Crab Cove</b><span id="ldmsg">Setting the tables…</span></div></div>
+
+<div id="intro" class="intro" hidden>
+  <div class="card">
+    <p class="kicker">Restaurant · Thushara Art Gallery</p>
+    <h1>Crab Cove</h1>
+    <p class="lead">Walk in from the lane, sit under the kabana and see the paintings up close. Facing the sea, with the mangroves and the lagoon out the back.</p>
+    <div class="row"><button id="bWalk" class="btn pri">Start walking</button><button id="bTour" class="btn">Take the guided tour</button><a class="btn" href="#menu">See the menu</a><a class="btn" href="#gallery">Browse the art</a></div>
+    <p class="hint" id="introInfo"></p>
+    <p class="hint" id="hint"></p>
+  </div>
+</div>
+
+<header class="hud" id="hud" hidden>
+  <div class="brand"><b>Crab Cove</b><span>Restaurant · Thushara Art Gallery</span></div>
+  <nav class="tools" aria-label="Walkthrough controls">
+    <button class="btn" id="tTour" aria-pressed="false">Guided tour</button>
+    <button class="btn" id="tList">Paintings here</button>
+    <a class="btn" href="#menu">Menu</a>
+    <a class="btn" href="#gallery">Gallery</a>
+    <div class="seg" role="group" aria-label="Time of day"><button data-t="day" aria-pressed="false">Day</button><button data-t="sunset" aria-pressed="true">Sunset</button><button data-t="night" aria-pressed="false">Night</button></div>
+    <button class="btn" id="tMap" aria-pressed="true">Map</button>
+  </nav>
+</header>
+
+<canvas id="map" width="248" height="636" aria-label="Map of the property. Click to jump to a spot." hidden></canvas>
+<div id="helpline" class="helpline" hidden></div>
+<div id="tip" class="tip" hidden></div>
+<div id="joy" class="joy" hidden><i></i></div>
+
+<section id="tourcard" class="tourcard" hidden aria-live="polite">
+  <small id="tStep"></small>
+  <h3 id="tTitle"></h3>
+  <p id="tText"></p>
+  <div class="row"><button class="btn" id="tPrev">Back</button><button class="btn pri" id="tNext">Next stop</button><button class="btn" id="tEnd">Walk freely</button></div>
+</section>
+
+<section id="hamcard" class="tourcard" hidden aria-live="polite">
+  <small>Under the old trees</small>
+  <h3>Swinging in the hammock</h3>
+  <p>Drag to look up through the leaves. Walk to get up.</p>
+  <div class="row"><button class="btn pri" id="hUp">Get up</button></div>
+</section>
+
+<aside id="panel" class="drawer" aria-label="Painting details">
+  <button class="x" id="pClose" aria-label="Close">×</button>
+  <img id="pImg" alt="">
+  <p class="ph" id="pPh">Placeholder image. The real photo of this painting is coming.</p>
+  <h2 id="pTitle"></h2>
+  <p class="by">Thushara · <span id="pMed"></span></p>
+  <dl class="meta">
+    <div><dt>Size</dt><dd id="pSize"></dd></div>
+    <div><dt>Price</dt><dd id="pPrice"></dd></div>
+    <div><dt>Status</dt><dd><span id="pStat" class="pill"></span></dd></div>
+  </dl>
+  <p id="pAbout" class="about"></p>
+  <div class="row"><a class="btn pri" id="pEnq" target="_blank" rel="noopener">Enquire to buy</a><button class="btn" id="pPage">Full page</button><button class="btn" id="pGo">Walk to it</button></div>
+  <p id="pNote" class="note" hidden></p>
+</aside>
+
+<aside id="list" class="drawer list" aria-label="All paintings">
+  <button class="x" id="lClose" aria-label="Close">×</button>
+  <h2>Paintings in the kabana</h2>
+  <ul id="plist" class="plist"></ul>
+  <p style="margin:14px 0 0"><a class="btn" href="#gallery">See the full collection</a></p>
+</aside>
+
+<div id="gview" class="view" hidden>
+  <header class="gbar">
+    <div><b>Thushara Art Gallery</b><span>At Crab Cove</span></div>
+    <nav class="gnav" aria-label="Site"><a class="glink" href="#walk">Walk through</a><a class="glink" href="#menu">Menu</a><a class="glink" href="#gallery" aria-current="page">Art gallery</a></nav>
+  </header>
+  <section class="ghero">
+    <div>
+      <p class="kicker">Original acrylic paintings</p>
+      <h1>Thushara Art Gallery</h1>
+      <p class="lead">Every painting by Thushara, in one place. The best of them hang in the kabana at Crab Cove, so you can see them in person over a meal.</p>
+      <ul class="stats" id="gstats"></ul>
+    </div>
+    <div class="wallart" aria-label="A few of the paintings hanging in the kabana"><div class="beam"></div><div class="hangs" id="ghangs"></div></div>
+  </section>
+  <div class="gctl">
+    <div class="chips" role="group" aria-label="Show" id="gchips"></div>
+    <div class="gsearch">
+      <input id="gq" type="search" placeholder="Search paintings" aria-label="Search paintings">
+      <select id="gsort" aria-label="Sort"><option value="featured">In the kabana first</option><option value="az">Title A–Z</option><option value="price">Price, low to high</option></select>
+    </div>
+  </div>
+  <div id="ggrid" class="grid" aria-live="polite"></div>
+  <footer class="gfoot"><span id="gNote"></span><a href="#walk">Back to the walkthrough</a></footer>
+</div>
+
+<div id="aview" class="view" hidden>
+  <header class="gbar">
+    <div><b>Thushara Art Gallery</b><span>At Crab Cove</span></div>
+    <nav class="gnav" aria-label="Site"><a class="glink" href="#walk">Walk through</a><a class="glink" href="#menu">Menu</a><a class="glink" href="#gallery">Art gallery</a></nav>
+  </header>
+  <article class="dwrap">
+    <div class="dimg"><img id="dImg" alt=""></div>
+    <div class="dinfo">
+      <a class="dback" href="#gallery">← All paintings</a>
+      <h1 id="dTitle"></h1>
+      <p class="dby">Thushara · <span id="dMed"></span></p>
+      <dl class="dtable">
+        <dt>Size</dt><dd id="dSize"></dd>
+        <dt>Price</dt><dd id="dPrice"></dd>
+        <dt>Status</dt><dd id="dStat"></dd>
+        <dt>Where</dt><dd id="dWhere"></dd>
+      </dl>
+      <p class="dabout" id="dAbout"></p>
+      <div class="row"><a class="gbtn pri" id="dEnq" target="_blank" rel="noopener">Enquire to buy</a><button class="gbtn" id="dSee">See it in the kabana</button><button class="gbtn" id="dCopy">Copy link</button></div>
+      <p class="dnote" id="dNote" hidden></p>
+      <p class="placeholder" id="dPh">Placeholder image. The real photo of this painting is coming.</p>
+      <nav class="dnav" aria-label="More paintings"><a id="dPrev" href="#"></a><a id="dNext" href="#"></a></nav>
+    </div>
+  </article>
+</div>
+
+
+<div id="mview" class="view" hidden>
+  <header class="gbar">
+    <div><b>Crab Cove</b><span>Restaurant</span></div>
+    <nav class="gnav" aria-label="Site"><a class="glink" href="#walk">Walk through</a><a class="glink" href="#menu" aria-current="page">Menu</a><a class="glink" href="#gallery">Art gallery</a></nav>
+  </header>
+  <section class="mhero">
+    <div>
+      <p class="kicker" id="mKicker">Crab Cove</p>
+      <h1>The menu</h1>
+      <p class="lead" id="mLead"></p>
+      <div class="row" id="mActions"></div>
+    </div>
+    <div class="plates" id="mPlates" aria-hidden="true"></div>
+  </section>
+  <div class="mbar">
+    <nav class="mcats" id="mCats" aria-label="Menu sections"></nav>
+    <button class="chip" id="mVeg" aria-pressed="false">Vegetarian</button>
+  </div>
+  <div id="mList" class="mlist"></div>
+  <section class="visit" id="mVisit" aria-label="Visit Crab Cove"></section>
+  <footer class="gfoot"><span id="mNote"></span><a href="#walk">Back to the walkthrough</a></footer>
+</div>
+
+<dialog id="dish" class="dish" aria-label="Dish details">
+  <button class="x" id="dishClose" aria-label="Close">×</button>
+  <img id="dishImg" alt="">
+  <div class="dishbody">
+    <div class="dishhead"><h2 id="dishName"></h2><b id="dishPrice"></b></div>
+    <p id="dishDesc"></p>
+    <div class="tags" id="dishTags"></div>
+    <p class="placeholder" id="dishPh">Placeholder picture. The real photo of this dish is coming.</p>
+  </div>
+</dialog>
+
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

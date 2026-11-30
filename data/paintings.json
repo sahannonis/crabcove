@@ -1,0 +1,498 @@
+{
+  "paintings": [
+    {
+      "id": "birds-in-the-green",
+      "title": "Birds in the green",
+      "image": "",
+      "status": "Available",
+      "slot": 1,
+      "price": null,
+      "currency": "LKR",
+      "width_cm": 75,
+      "height_cm": 90,
+      "medium": "Acrylic on canvas",
+      "year": "",
+      "about": "",
+      "colors": [
+        "#16301f",
+        "#335e3a",
+        "#9dbb7c"
+      ]
+    },
+    {
+      "id": "lotus-at-sunset",
+      "title": "Lotus at sunset",
+      "image": "",
+      "status": "Available",
+      "slot": 2,
+      "price": null,
+      "currency": "LKR",
+      "width_cm": 95,
+      "height_cm": 80,
+      "medium": "Acrylic on canvas",
+      "year": "",
+      "about": "",
+      "colors": [
+        "#f0a35e",
+        "#e58aa6",
+        "#5f8c63"
+      ]
+    },
+    {
+      "id": "breaking-waves",
+      "title": "Breaking waves",
+      "image": "",
+      "status": "Available",
+      "slot": 3,
+      "price": null,
+      "currency": "LKR",
+      "width_cm": 70,
+      "height_cm": 92,
+      "medium": "Acrylic on canvas",
+      "year": "",
+      "about": "",
+      "colors": [
+        "#0f3a66",
+        "#3f86c2",
+        "#e8f2f7"
+      ]
+    },
+    {
+      "id": "village-path",
+      "title": "Village path",
+      "image": "",
+      "status": "Available",
+      "slot": 4,
+      "price": null,
+      "currency": "LKR",
+      "width_cm": 70,
+      "height_cm": 92,
+      "medium": "Acrylic on canvas",
+      "year": "",
+      "about": "",
+      "colors": [
+        "#3f6e33",
+        "#9cb64a",
+        "#f0b24a"
+      ]
+    },
+    {
+      "id": "waiting-by-the-sea",
+      "title": "Waiting by the sea",
+      "image": "",
+      "status": "Available",
+      "slot": 5,
+      "price": null,
+      "currency": "LKR",
+      "width_cm": 85,
+      "height_cm": 72,
+      "medium": "Acrylic on canvas",
+      "year": "",
+      "about": "",
+      "colors": [
+        "#1d5e86",
+        "#f08a2c",
+        "#f6cf5a"
+      ]
+    },
+    {
+      "id": "palms-by-the-lagoon",
+      "title": "Palms by the lagoon",
+      "image": "",
+      "status": "Available",
+      "slot": 6,
+      "price": null,
+      "currency": "LKR",
+      "width_cm": 125,
+      "height_cm": 80,
+      "medium": "Acrylic on canvas",
+      "year": "",
+      "about": "",
+      "colors": [
+        "#1f3d33",
+        "#6fb2b5",
+        "#dfe8d6"
+      ]
+    },
+    {
+      "id": "pink-reflection",
+      "title": "Pink reflection",
+      "image": "",
+      "status": "Available",
+      "slot": 7,
+      "price": null,
+      "currency": "LKR",
+      "width_cm": 125,
+      "height_cm": 80,
+      "medium": "Acrylic on canvas",
+      "year": "",
+      "about": "",
+      "colors": [
+        "#f3a0b6",
+        "#e65b7c",
+        "#f7d9c9"
+      ]
+    },
+    {
+      "id": "elephants-at-sunset",
+      "title": "Elephants at sunset",
+      "image": "",
+      "status": "Available",
+      "slot": 8,
+      "price": null,
+      "currency": "LKR",
+      "width_cm": 125,
+      "height_cm": 80,
+      "medium": "Acrylic on canvas",
+      "year": "",
+      "about": "",
+      "colors": [
+        "#f6b52f",
+        "#e4701e",
+        "#3e6b2a"
+      ]
+    },
+    {
+      "id": "under-the-canopy",
+      "title": "Under the canopy",
+      "image": "",
+      "status": "Available",
+      "slot": 9,
+      "price": null,
+      "currency": "LKR",
+      "width_cm": 130,
+      "height_cm": 95,
+      "medium": "Acrylic on canvas",
+      "year": "",
+      "about": "",
+      "colors": [
+        "#2d6b4a",
+        "#7fc0a0",
+        "#1d2e2a"
+      ]
+    },
+    {
+      "id": "water-lilies",
+      "title": "Water lilies",
+      "image": "",
+      "status": "Available",
+      "slot": 10,
+      "price": null,
+      "currency": "LKR",
+      "width_cm": 130,
+      "height_cm": 80,
+      "medium": "Acrylic on canvas",
+      "year": "",
+      "about": "",
+      "colors": [
+        "#3d6e3a",
+        "#79a6cf",
+        "#8c6bb3"
+      ]
+    },
+    {
+      "id": "marbled-flow",
+      "title": "Marbled flow",
+      "image": "",
+      "status": "Available",
+      "slot": 11,
+      "price": null,
+      "currency": "LKR",
+      "width_cm": 55,
+      "height_cm": 70,
+      "medium": "Acrylic on canvas",
+      "year": "",
+      "about": "",
+      "colors": [
+        "#5e1a2b",
+        "#c0502f",
+        "#e9c29a"
+      ]
+    },
+    {
+      "id": "river-road",
+      "title": "River road",
+      "image": "",
+      "status": "Available",
+      "slot": 12,
+      "price": null,
+      "currency": "LKR",
+      "width_cm": 60,
+      "height_cm": 80,
+      "medium": "Acrylic on canvas",
+      "year": "",
+      "about": "",
+      "colors": [
+        "#24452c",
+        "#e9efe9",
+        "#f2b347"
+      ]
+    },
+    {
+      "id": "embers",
+      "title": "Embers",
+      "image": "",
+      "status": "Available",
+      "slot": 13,
+      "price": null,
+      "currency": "LKR",
+      "width_cm": 60,
+      "height_cm": 75,
+      "medium": "Acrylic on canvas",
+      "year": "",
+      "about": "",
+      "colors": [
+        "#1a0d0a",
+        "#d1401f",
+        "#f6a23a"
+      ]
+    },
+    {
+      "id": "wildfire",
+      "title": "Wildfire",
+      "image": "",
+      "status": "Available",
+      "slot": 14,
+      "price": null,
+      "currency": "LKR",
+      "width_cm": 60,
+      "height_cm": 75,
+      "medium": "Acrylic on canvas",
+      "year": "",
+      "about": "",
+      "colors": [
+        "#2a0f0c",
+        "#e0582a",
+        "#ffd27a"
+      ]
+    },
+    {
+      "id": "paddy-fields-at-dawn",
+      "title": "Paddy fields at dawn",
+      "image": "",
+      "status": "Available",
+      "slot": 0,
+      "price": null,
+      "currency": "LKR",
+      "width_cm": 100,
+      "height_cm": 70,
+      "medium": "Acrylic on canvas",
+      "year": "",
+      "about": "",
+      "colors": [
+        "#6f9a42",
+        "#e9c36b",
+        "#9cc4d8"
+      ]
+    },
+    {
+      "id": "stilt-fishermen",
+      "title": "Stilt fishermen",
+      "image": "",
+      "status": "Available",
+      "slot": 0,
+      "price": null,
+      "currency": "LKR",
+      "width_cm": 70,
+      "height_cm": 90,
+      "medium": "Acrylic on canvas",
+      "year": "",
+      "about": "",
+      "colors": [
+        "#f3a64b",
+        "#2f5873",
+        "#1b2a33"
+      ]
+    },
+    {
+      "id": "moonlit-lagoon",
+      "title": "Moonlit lagoon",
+      "image": "",
+      "status": "Sold",
+      "slot": 0,
+      "price": null,
+      "currency": "LKR",
+      "width_cm": 100,
+      "height_cm": 70,
+      "medium": "Acrylic on canvas",
+      "year": "",
+      "about": "",
+      "colors": [
+        "#0d1a33",
+        "#2d4f7a",
+        "#e9eef5"
+      ]
+    },
+    {
+      "id": "peacock",
+      "title": "Peacock",
+      "image": "",
+      "status": "Available",
+      "slot": 0,
+      "price": null,
+      "currency": "LKR",
+      "width_cm": 70,
+      "height_cm": 95,
+      "medium": "Acrylic on canvas",
+      "year": "",
+      "about": "",
+      "colors": [
+        "#0b4f5c",
+        "#1f8a70",
+        "#d9b52b"
+      ]
+    },
+    {
+      "id": "tea-hills",
+      "title": "Tea hills",
+      "image": "",
+      "status": "Available",
+      "slot": 0,
+      "price": null,
+      "currency": "LKR",
+      "width_cm": 110,
+      "height_cm": 70,
+      "medium": "Acrylic on canvas",
+      "year": "",
+      "about": "",
+      "colors": [
+        "#2f6b2f",
+        "#86b34a",
+        "#d7e6c5"
+      ]
+    },
+    {
+      "id": "frangipani",
+      "title": "Frangipani",
+      "image": "",
+      "status": "Available",
+      "slot": 0,
+      "price": null,
+      "currency": "LKR",
+      "width_cm": 80,
+      "height_cm": 80,
+      "medium": "Acrylic on canvas",
+      "year": "",
+      "about": "",
+      "colors": [
+        "#3d6b3b",
+        "#f2c94c",
+        "#f6f1e4"
+      ]
+    },
+    {
+      "id": "monsoon-sky",
+      "title": "Monsoon sky",
+      "image": "",
+      "status": "Available",
+      "slot": 0,
+      "price": null,
+      "currency": "LKR",
+      "width_cm": 110,
+      "height_cm": 70,
+      "medium": "Acrylic on canvas",
+      "year": "",
+      "about": "",
+      "colors": [
+        "#3a4a5c",
+        "#7d8fa3",
+        "#d4dbe3"
+      ]
+    },
+    {
+      "id": "fishing-boats",
+      "title": "Fishing boats",
+      "image": "",
+      "status": "Sold",
+      "slot": 0,
+      "price": null,
+      "currency": "LKR",
+      "width_cm": 100,
+      "height_cm": 75,
+      "medium": "Acrylic on canvas",
+      "year": "",
+      "about": "",
+      "colors": [
+        "#1e6fa3",
+        "#c74a2e",
+        "#f2d16b"
+      ]
+    },
+    {
+      "id": "kingfisher",
+      "title": "Kingfisher",
+      "image": "",
+      "status": "Available",
+      "slot": 0,
+      "price": null,
+      "currency": "LKR",
+      "width_cm": 70,
+      "height_cm": 90,
+      "medium": "Acrylic on canvas",
+      "year": "",
+      "about": "",
+      "colors": [
+        "#2f4a2a",
+        "#0f5e8c",
+        "#e3742a"
+      ]
+    },
+    {
+      "id": "temple-steps",
+      "title": "Temple steps",
+      "image": "",
+      "status": "Available",
+      "slot": 0,
+      "price": null,
+      "currency": "LKR",
+      "width_cm": 75,
+      "height_cm": 100,
+      "medium": "Acrylic on canvas",
+      "year": "",
+      "about": "",
+      "colors": [
+        "#3c2f25",
+        "#8a6a4a",
+        "#d8cfc0"
+      ]
+    },
+    {
+      "id": "coconut-grove",
+      "title": "Coconut grove",
+      "image": "",
+      "status": "Available",
+      "slot": 0,
+      "price": null,
+      "currency": "LKR",
+      "width_cm": 100,
+      "height_cm": 70,
+      "medium": "Acrylic on canvas",
+      "year": "",
+      "about": "",
+      "colors": [
+        "#2c5a2a",
+        "#7aa84a",
+        "#f0c47a"
+      ]
+    },
+    {
+      "id": "night-rain",
+      "title": "Night rain",
+      "image": "",
+      "status": "Available",
+      "slot": 0,
+      "price": null,
+      "currency": "LKR",
+      "width_cm": 70,
+      "height_cm": 95,
+      "medium": "Acrylic on canvas",
+      "year": "",
+      "about": "",
+      "colors": [
+        "#0c0f1a",
+        "#3b4a6b",
+        "#c9d4e8"
+      ]
+    }
+  ]
+}

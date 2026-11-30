@@ -1,0 +1,200 @@
+# Crab Cove admin settings (Sveltia CMS).
+# Change "repo" below if your GitHub repository has a different name.
+backend:
+  name: github
+  repo: sahannonis/crabcove
+  branch: main
+  commit_messages:
+    update: "Update {{collection}} “{{slug}}”"
+
+site_url: https://sahannonis.github.io/crabcove/
+display_url: https://sahannonis.github.io/crabcove/
+logo:
+  src: ../favicon.svg
+
+media_folder: images/uploads
+public_folder: /images/uploads
+
+# Photos are shrunk and converted to WebP in the browser before they are saved,
+# so phone pictures don't bloat the site.
+media_libraries:
+  default:
+    config:
+      max_file_size: 26214400
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2000
+          height: 2000
+
+collections:
+  - name: gallery
+    label: Thushara Art Gallery
+    icon: palette
+    files:
+      - name: paintings
+        label: Paintings
+        file: data/paintings.json
+        format: json
+        fields:
+          - name: paintings
+            label: Paintings
+            label_singular: painting
+            widget: list
+            summary: "{{title}} · {{status}}"
+            add_to_top: true
+            fields:
+              - name: title
+                label: Title
+                widget: string
+              - name: id
+                label: Short name for the link
+                widget: string
+                pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "Use lowercase letters, numbers and single hyphens, like lotus-at-sunset"]
+                hint: "Becomes the painting's web link (…#art-lotus-at-sunset). Must be unique. Don't change it after sharing the link."
+              - name: image
+                label: Photo
+                widget: image
+                required: false
+                hint: "A straight-on photo of the whole canvas in good daylight, cropped to the edges of the painting."
+              - name: status
+                label: Status
+                widget: select
+                options: [Available, Reserved, Sold]
+                default: Available
+              - name: slot
+                label: Show in the kabana
+                widget: select
+                default: 0
+                hint: "Pick an empty spot. Only one painting per spot; if two share a spot, the first one in the list is shown."
+                options:
+                  - { label: "Not in the kabana (gallery page only)", value: 0 }
+                  - { label: "1 · Hanging from the beam, far left", value: 1 }
+                  - { label: "2 · Hanging from the beam", value: 2 }
+                  - { label: "3 · Hanging from the beam, middle", value: 3 }
+                  - { label: "4 · Hanging from the beam", value: 4 }
+                  - { label: "5 · Hanging from the beam, far right", value: 5 }
+                  - { label: "6 · Leaning at the back, left", value: 6 }
+                  - { label: "7 · Leaning at the back, middle", value: 7 }
+                  - { label: "8 · Leaning at the back, right", value: 8 }
+                  - { label: "9 · Big one in front, on the bench", value: 9 }
+                  - { label: "10 · Leaning at the side, by the flag", value: 10 }
+                  - { label: "11 · On a post, garden side, back", value: 11 }
+                  - { label: "12 · On a post, garden side, front", value: 12 }
+                  - { label: "13 · On a post, wall side, back", value: 13 }
+                  - { label: "14 · On a post, wall side, front", value: 14 }
+              - name: price
+                label: Price
+                widget: number
+                value_type: int
+                required: false
+                hint: "Leave empty to show “On request”."
+              - name: currency
+                label: Currency
+                widget: select
+                options: [LKR, USD, EUR, GBP]
+                default: LKR
+              - name: width_cm
+                label: Width (cm)
+                widget: number
+                value_type: float
+                required: false
+              - name: height_cm
+                label: Height (cm)
+                widget: number
+                value_type: float
+                required: false
+              - name: medium
+                label: Medium
+                widget: string
+                default: Acrylic on canvas
+              - name: year
+                label: Year
+                widget: string
+                required: false
+              - name: about
+                label: About this painting
+                widget: text
+                required: false
+
+  - name: restaurant
+    label: Crab Cove
+    icon: restaurant
+    files:
+      - name: menu
+        label: Menu
+        file: data/menu.json
+        format: json
+        fields:
+          - name: sample
+            label: Show the “sample menu” note
+            widget: boolean
+            default: false
+            hint: "Turn this off once the real dishes are in."
+          - name: categories
+            label: Menu sections
+            label_singular: section
+            widget: list
+            summary: "{{name}}"
+            fields:
+              - name: name
+                label: Section name
+                widget: string
+              - name: note
+                label: Short note under the section name
+                widget: string
+                required: false
+              - name: dishes
+                label: Dishes
+                label_singular: dish
+                widget: list
+                summary: "{{name}}"
+                fields:
+                  - name: name
+                    label: Dish name
+                    widget: string
+                  - name: description
+                    label: Description
+                    widget: text
+                    required: false
+                  - name: price
+                    label: Price
+                    widget: number
+                    value_type: int
+                    required: false
+                    hint: "Leave empty to show no price."
+                  - name: image
+                    label: Photo
+                    widget: image
+                    required: false
+                    hint: "Shot from slightly above, in daylight, plate filling most of the frame."
+                  - name: tags
+                    label: Labels
+                    widget: select
+                    multiple: true
+                    required: false
+                    options: [Popular, Spicy, Vegetarian, "Chef's special", New]
+                  - name: available
+                    label: Available today
+                    widget: boolean
+                    default: true
+
+      - name: info
+        label: Contact details and hours
+        file: data/site.json
+        format: json
+        fields:
+          - { name: restaurant_name, label: Restaurant name, widget: string, default: Crab Cove }
+          - { name: menu_intro, label: Line at the top of the menu, widget: text, required: false }
+          - { name: hours, label: Opening hours, widget: text, required: false, hint: "One line per day or group of days, like “Every day, 11am to 10pm”." }
+          - { name: address, label: Address, widget: text, required: false }
+          - { name: map_url, label: Google Maps link, widget: string, required: false }
+          - { name: phone, label: Phone number, widget: string, required: false }
+          - { name: whatsapp, label: WhatsApp number for reservations, widget: string, required: false, hint: "With country code, like +94 77 123 4567." }
+          - { name: instagram, label: Instagram link, widget: string, required: false }
+          - { name: currency, label: Menu currency, widget: select, options: [LKR, USD, EUR], default: LKR }
+          - { name: artist_name, label: Artist name, widget: string, default: Thushara }
+          - { name: artist_whatsapp, label: Artist WhatsApp for painting enquiries, widget: string, required: false, hint: "With country code. Enquiry buttons open a WhatsApp chat with the painting's name and link." }
+          - { name: artist_email, label: Artist email (used if there's no WhatsApp), widget: string, required: false }

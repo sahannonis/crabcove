@@ -1,0 +1,186 @@
+{
+  "sample": true,
+  "categories": [
+    {
+      "name": "From the sea",
+      "note": "",
+      "dishes": [
+        {
+          "name": "Crab curry",
+          "description": "Whole crab cooked slowly in a rich roasted curry.",
+          "price": null,
+          "image": "",
+          "tags": [
+            "Popular",
+            "Spicy"
+          ],
+          "available": true
+        },
+        {
+          "name": "Butter garlic crab",
+          "description": "Crab tossed in butter, garlic and black pepper.",
+          "price": null,
+          "image": "",
+          "tags": [
+            "Popular"
+          ],
+          "available": true
+        },
+        {
+          "name": "Devilled prawns",
+          "description": "Prawns stir-fried with onion, capsicum and chilli.",
+          "price": null,
+          "image": "",
+          "tags": [
+            "Spicy"
+          ],
+          "available": true
+        },
+        {
+          "name": "Grilled fish of the day",
+          "description": "Today's catch, grilled with lime and herbs.",
+          "price": null,
+          "image": "",
+          "tags": [],
+          "available": true
+        },
+        {
+          "name": "Hot butter cuttlefish",
+          "description": "Crispy cuttlefish with spring onion and chilli.",
+          "price": null,
+          "image": "",
+          "tags": [
+            "Spicy"
+          ],
+          "available": true
+        }
+      ]
+    },
+    {
+      "name": "Rice and curry",
+      "note": "",
+      "dishes": [
+        {
+          "name": "Seafood rice and curry",
+          "description": "Rice with fish curry, dhal, greens and sambol.",
+          "price": null,
+          "image": "",
+          "tags": [
+            "Popular"
+          ],
+          "available": true
+        },
+        {
+          "name": "Vegetable rice and curry",
+          "description": "Rice with seasonal vegetable curries, dhal and papadam.",
+          "price": null,
+          "image": "",
+          "tags": [
+            "Vegetarian"
+          ],
+          "available": true
+        }
+      ]
+    },
+    {
+      "name": "Kottu and fried rice",
+      "note": "",
+      "dishes": [
+        {
+          "name": "Seafood kottu",
+          "description": "Chopped roti stir-fried with prawns, cuttlefish and egg.",
+          "price": null,
+          "image": "",
+          "tags": [
+            "Spicy"
+          ],
+          "available": true
+        },
+        {
+          "name": "Chicken kottu",
+          "description": "Chopped roti stir-fried with chicken, vegetables and egg.",
+          "price": null,
+          "image": "",
+          "tags": [],
+          "available": true
+        },
+        {
+          "name": "Seafood fried rice",
+          "description": "Fried rice with prawns, cuttlefish and vegetables.",
+          "price": null,
+          "image": "",
+          "tags": [],
+          "available": true
+        }
+      ]
+    },
+    {
+      "name": "Small plates",
+      "note": "",
+      "dishes": [
+        {
+          "name": "Isso wade",
+          "description": "Crispy lentil fritters topped with prawns.",
+          "price": null,
+          "image": "",
+          "tags": [],
+          "available": true
+        },
+        {
+          "name": "Fish cutlets",
+          "description": "Spiced fish and potato croquettes.",
+          "price": null,
+          "image": "",
+          "tags": [],
+          "available": true
+        },
+        {
+          "name": "Vegetable roti",
+          "description": "Roti filled with spiced vegetables.",
+          "price": null,
+          "image": "",
+          "tags": [
+            "Vegetarian"
+          ],
+          "available": true
+        }
+      ]
+    },
+    {
+      "name": "Drinks",
+      "note": "",
+      "dishes": [
+        {
+          "name": "King coconut",
+          "description": "Straight from the coconut.",
+          "price": null,
+          "image": "",
+          "tags": [
+            "Vegetarian"
+          ],
+          "available": true
+        },
+        {
+          "name": "Fresh lime juice",
+          "description": "Sweet or salted.",
+          "price": null,
+          "image": "",
+          "tags": [
+            "Vegetarian"
+          ],
+          "available": true
+        },
+        {
+          "name": "Faluda",
+          "description": "Rose syrup, milk, jelly and ice cream.",
+          "price": null,
+          "image": "",
+          "tags": [
+            "Vegetarian"
+          ],
+          "available": true
+        }
+      ]
+    }
+  ]
+}
