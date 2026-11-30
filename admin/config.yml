@@ -115,9 +115,10 @@ collections:
                 widget: string
                 required: false
               - name: about
-                label: About this painting
+                label: Description (optional)
                 widget: text
                 required: false
+                hint: "The artist's own words about the painting: the story, the place, the feeling. Leave empty and the page simply won't show a description."
 
   - name: restaurant
     label: Crab Cove
@@ -196,5 +197,6 @@ collections:
           - { name: instagram, label: Instagram link, widget: string, required: false }
           - { name: currency, label: Menu currency, widget: select, options: [LKR, USD, EUR], default: LKR }
           - { name: artist_name, label: Artist name, widget: string, default: Thushara }
+          - { name: artist_phone, label: Artist phone number for buyers to call, widget: string, required: false, hint: "With country code. Shows a Call the artist button on every painting that isn't sold." }
           - { name: artist_whatsapp, label: Artist WhatsApp for painting enquiries, widget: string, required: false, hint: "With country code. Enquiry buttons open a WhatsApp chat with the painting's name and link." }
           - { name: artist_email, label: Artist email (used if there's no WhatsApp), widget: string, required: false }

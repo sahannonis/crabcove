@@ -72,8 +72,8 @@
     <div><dt>Price</dt><dd id="pPrice"></dd></div>
     <div><dt>Status</dt><dd><span id="pStat" class="pill"></span></dd></div>
   </dl>
-  <p id="pAbout" class="about"></p>
-  <div class="row"><a class="btn pri" id="pEnq" target="_blank" rel="noopener">Enquire to buy</a><button class="btn" id="pPage">Full page</button><button class="btn" id="pGo">Walk to it</button></div>
+  <p id="pAbout" class="about" hidden></p>
+  <div class="row"><a class="btn pri" id="pEnq" target="_blank" rel="noopener">Enquire to buy</a><a class="btn" id="pCall" hidden>Call</a><button class="btn" id="pPage">Full page</button><button class="btn" id="pGo">Walk to it</button></div>
   <p id="pNote" class="note" hidden></p>
 </aside>
 
@@ -126,8 +126,12 @@
         <dt>Status</dt><dd id="dStat"></dd>
         <dt>Where</dt><dd id="dWhere"></dd>
       </dl>
-      <p class="dabout" id="dAbout"></p>
-      <div class="row"><a class="gbtn pri" id="dEnq" target="_blank" rel="noopener">Enquire to buy</a><button class="gbtn" id="dSee">See it in the kabana</button><button class="gbtn" id="dCopy">Copy link</button></div>
+      <div class="dabout" id="dAboutBox" hidden><h2>About this painting</h2><p id="dAbout"></p></div>
+      <div class="dbuy" id="dBuyBox">
+        <p class="dbuyline" id="dBuyLine">Every painting is an original. Call or message the artist to buy it and arrange payment and delivery.</p>
+        <div class="row"><a class="gbtn pri" id="dEnq" target="_blank" rel="noopener">Enquire to buy</a><a class="gbtn" id="dCall" hidden>Call the artist</a></div>
+      </div>
+      <div class="row dmore"><button class="gbtn" id="dSee">See it in the kabana</button><button class="gbtn" id="dCopy">Copy link</button></div>
       <p class="dnote" id="dNote" hidden></p>
       <p class="placeholder" id="dPh">Placeholder image. The real photo of this painting is coming.</p>
       <nav class="dnav" aria-label="More paintings"><a id="dPrev" href="#"></a><a id="dNext" href="#"></a></nav>

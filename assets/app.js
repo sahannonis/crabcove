@@ -8,7 +8,6 @@ const V3 = THREE.Vector3;
 
 /* ================= DATA ================= */
 // All content comes from the data/ folder, which the admin area edits.
-const SAMPLE_ABOUT='The artist’s own words about this painting will go here.';
 const PALS=[['#16301f','#335e3a','#9dbb7c'],['#f0a35e','#e58aa6','#5f8c63'],['#0f3a66','#3f86c2','#e8f2f7'],['#1d5e86','#f08a2c','#f6cf5a'],['#5e1a2b','#c0502f','#e9c29a'],['#2d6b4a','#7fc0a0','#1d2e2a']];
 let ART=[], FEATURED=[], MENU={categories:[]}, SITE={};
 const imgURL = p => !p ? '' : /^(https?:|data:|blob:)/.test(p) ? p : p.replace(/^\/+/,'');
@@ -22,7 +21,7 @@ function normPainting(p,i){
   q.size = wc&&hc ? `${wc} × ${hc} cm` : 'Size to be added';
   q.w = wc ? wc/100 : .8; q.h = hc ? hc/100 : .6; q.ar = q.w/q.h;
   q.pal = Array.isArray(q.colors)&&q.colors.length>=3 ? q.colors : PALS[hashStr(q.id)%PALS.length];
-  q.aboutText = q.about || SAMPLE_ABOUT;
+  q.about = String(q.about||'').trim();
   return q;
 }
 async function loadData(){
@@ -890,21 +889,23 @@ function openPanel(p){
   current=p; closeList();
   $('#pImg').src=artUrl(p); $('#pImg').alt='Placeholder for '+p.title; $('#pTitle').textContent=p.title; $('#pMed').textContent=p.medium;
   $('#pSize').textContent=p.size; $('#pPrice').textContent=fmtPrice(p); const st=$('#pStat'); st.textContent=p.status; st.classList.toggle('sold',p.status!=='Available');
-  $('#pAbout').textContent=p.aboutText;
+  $('#pAbout').textContent=p.about; $('#pAbout').hidden=!p.about; setCall($('#pCall'),p);
   $('#pNote').hidden=true; setEnq($('#pEnq'),$('#pNote'),p); $('#pPh').hidden=!!p.image; $('#panel').classList.add('open'); $('#panel').setAttribute('aria-hidden','false');
   PICK.forEach(m=>m.material.emissiveIntensity = m.userData.p===p ? .12 : 0);
 }
 function closePanel(){ current=null; $('#panel').classList.remove('open'); $('#panel').setAttribute('aria-hidden','true'); PICK.forEach(m=>m.material.emissiveIntensity=0); }
 $('#pClose').onclick=closePanel;
-function enquiryHref(p){
-  const link=location.origin+location.pathname+'#art-'+p.id, msg=`Hi, I'm interested in the painting "${p.title}" at Thushara Art Gallery. ${link}`;
+function enquiryHref(p,similar){
+  const link=location.origin+location.pathname+'#art-'+p.id, msg = similar ? `Hi, I saw "${p.title}" at Thushara Art Gallery. Do you have similar work, or take commissions? ${link}` : `Hi, I'm interested in the painting "${p.title}" at Thushara Art Gallery. ${link}`;
   const wa=String(SITE.artist_whatsapp||'').replace(/\D/g,''); if(wa) return 'https://wa.me/'+wa+'?text='+encodeURIComponent(msg);
   if(SITE.artist_email) return 'mailto:'+SITE.artist_email+'?subject='+encodeURIComponent('Painting: '+p.title)+'&body='+encodeURIComponent(msg);
   return ''; }
+const telOf = v => String(v||'').replace(/[^\d+]/g,'');
+function setCall(a,p){ const t=telOf(SITE.artist_phone); a.hidden = !t || p.status==='Sold'; if(t) a.href='tel:'+t; a.title=SITE.artist_phone||''; }
 function setEnq(a,note,p){
   a.onclick=null; a.removeAttribute('aria-disabled');
   if(p.status==='Sold'){ a.removeAttribute('href'); a.textContent='Sold'; a.setAttribute('aria-disabled','true'); a.onclick=e=>e.preventDefault(); return; }
-  a.textContent = p.status==='Reserved' ? 'Ask about it' : 'Enquire to buy';
+  a.textContent = p.status==='Reserved' ? 'Ask about it' : SITE.artist_whatsapp ? 'Message on WhatsApp' : 'Enquire to buy';
   const href=enquiryHref(p);
   if(href) a.href=href; else { a.removeAttribute('href'); a.onclick=e=>{ e.preventDefault(); note.textContent='The artist’s contact details will be added here soon.'; note.hidden=false; }; }
 }
@@ -975,8 +976,10 @@ function renderDetail(id){
   $('#dImg').src=artUrl(p); $('#dImg').alt='Placeholder image for '+p.title; $('#dTitle').textContent=p.title; $('#dMed').textContent=p.medium;
   $('#dSize').textContent=p.size; $('#dPrice').textContent=fmtPrice(p); $('#dStat').innerHTML=cardTags(p).replace('<span class="tag kab">In the kabana</span>','');
   $('#dWhere').textContent = p.slot ? 'On show in the kabana at Crab Cove' : 'Gallery collection';
-  $('#dAbout').textContent=p.aboutText; $('#dSee').hidden=!p.slot; $('#dNote').hidden=true;
-  setEnq($('#dEnq'),$('#dNote'),p); $('#dPh').hidden=!!p.image;
+  $('#dAbout').textContent=p.about; $('#dAboutBox').hidden=!p.about; $('#dSee').hidden=!p.slot; $('#dNote').hidden=true;
+  setEnq($('#dEnq'),$('#dNote'),p); setCall($('#dCall'),p); $('#dPh').hidden=!!p.image;
+  $('#dBuyLine').textContent = p.status==='Sold' ? 'This painting has found a home. Ask the artist about similar work or a commission.' : p.status==='Reserved' ? 'This painting is reserved for now. Contact the artist if you would like to be next in line.' : 'Every painting is an original. Call or message the artist to buy it and arrange payment and delivery.';
+  if(p.status==='Sold'){ const e=$('#dEnq'), href=enquiryHref(p,true); if(href){ e.removeAttribute('aria-disabled'); e.onclick=null; e.href=href; e.textContent='Ask about similar work'; } }
   const pr=ART[(i-1+ART.length)%ART.length], nx=ART[(i+1)%ART.length];
   $('#dPrev').href='#art-'+pr.id; $('#dPrev').innerHTML=`← <span>Previous</span> ${esc(pr.title)}`;
   $('#dNext').href='#art-'+nx.id; $('#dNext').innerHTML=`${esc(nx.title)} <span>Next</span> →`;
@@ -1040,11 +1043,46 @@ $('#dish').addEventListener('click',e=>{ if(e.target===$('#dish')) $('#dish').cl
 
 /* ================= ROUTES ================= */
 function showView(v){ VIEW=v; $('#gview').hidden=v!=='gallery'; $('#aview').hidden=v!=='art'; $('#mview').hidden=v!=='menu'; if(v!=='menu' && $('#dish').open) $('#dish').close(); if(v!=='walk'){ for(const k in keys) keys[k]=false; $('#tip').hidden=true; document.body.style.overflow=''; } else document.title='Crab Cove · Restaurant and Thushara Art Gallery'; }
+let lastArtImg=null;
+document.addEventListener('click',e=>{ const a=e.target.closest && e.target.closest('a[href^="#art-"]'); lastArtImg = a ? a.querySelector('img') : null; },true);
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+function playEnter(morph){ const v=$('#aview'); v.classList.remove('enter','nomorph'); void v.offsetWidth; v.classList.add('enter'); if(!morph) v.classList.add('nomorph'); clearTimeout(playEnter.t); playEnter.t=setTimeout(()=>v.classList.remove('enter','nomorph'),1200); }
+function decoded(img){ return Promise.race([img.decode ? img.decode().catch(()=>{}) : Promise.resolve(), sleep(400)]); }
+function gridImg(id){ return $('#ggrid').querySelector(`a[href="#art-${CSS.escape(id)}"] img`); }
 async function route(){
   const h=location.hash.slice(1);
+  const toArt = h.startsWith('art-') && ART.some(p=>p.id===h.slice(4));
+  const canVT = !!document.startViewTransition && !RM.matches;
+  // gallery (or another page) -> painting: the clicked picture grows into the big one
+  if(toArt && VIEW==='gallery' && canVT){
+    const id=h.slice(4), from = (lastArtImg && $('#gview').contains(lastArtImg)) ? lastArtImg : gridImg(id);
+    route.gs=$('#gview').scrollTop;
+    if(from) from.style.viewTransitionName='art-hero';
+    const t=document.startViewTransition(async()=>{
+      if(from) from.style.viewTransitionName='';
+      showView('art'); renderDetail(id); $('#aview').scrollTop=0; route.last=h;
+      $('#dImg').style.viewTransitionName = from ? 'art-hero' : ''; await decoded($('#dImg')); playEnter(!!from);
+    });
+    t.finished.finally(()=>{ $('#dImg').style.viewTransitionName=''; lastArtImg=null; });
+    return;
+  }
+  // painting -> gallery: the big picture shrinks back into its place in the grid
+  if(h==='gallery' && VIEW==='art' && canVT && dCur){
+    const id=dCur.id; $('#dImg').style.viewTransitionName='art-hero';
+    const t=document.startViewTransition(()=>{
+      $('#dImg').style.viewTransitionName='';
+      showView('gallery'); renderGallery(); route.last=h; document.title='Thushara Art Gallery';
+      const v=$('#gview'); v.scrollTop=route.gs||0; const to=gridImg(id);
+      if(to){ const r=to.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) to.scrollIntoView({block:'center'}); to.style.viewTransitionName='art-hero'; }
+    });
+    t.finished.finally(()=>{ const to=gridImg(id); if(to) to.style.viewTransitionName=''; });
+    return;
+  }
+  // painting -> next or previous painting: a soft crossfade, with the words rising in
+  if(toArt && VIEW==='art' && canVT){ const id=h.slice(4); document.startViewTransition(()=>{ renderDetail(id); $('#aview').scrollTop=0; route.last=h; playEnter(true); }); return; }
   if(h==='gallery'){ const first=VIEW!=='gallery'; showView('gallery'); renderGallery(); if(first && h!==route.last) $('#gview').scrollTop=route.gs||0; route.last=h; document.title='Thushara Art Gallery'; return; }
   if(h==='menu'){ const first=VIEW!=='menu'; showView('menu'); renderMenu(); if(first) $('#mview').scrollTop=0; route.last=h; document.title='Menu · Crab Cove'; return; }
-  if(h.startsWith('art-') && ART.some(p=>p.id===h.slice(4))){ if(VIEW==='gallery') route.gs=$('#gview').scrollTop; showView('art'); renderDetail(h.slice(4)); $('#aview').scrollTop=0; route.last=h; return; }
+  if(toArt){ if(VIEW==='gallery') route.gs=$('#gview').scrollTop; showView('art'); renderDetail(h.slice(4)); $('#aview').scrollTop=0; route.last=h; if(!RM.matches) playEnter(false); return; }
   route.last=h; showView('walk');
   await ensure3D(); if(VIEW!=='walk') return;
   if(pendingWalk){ const p=pendingWalk; pendingWalk=null; if(!started) begin(false); walkTo(p); setTimeout(()=>openPanel(p),2100); }
