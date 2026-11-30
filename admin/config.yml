@@ -80,7 +80,7 @@ collections:
                   - { label: "7 · Leaning at the back, middle", value: 7 }
                   - { label: "8 · Leaning at the back, right", value: 8 }
                   - { label: "9 · Big one in front, on the bench", value: 9 }
-                  - { label: "10 · Leaning at the side, by the flag", value: 10 }
+                  - { label: "10 · Leaning at the side, by the wash basin", value: 10 }
                   - { label: "11 · On a post, garden side, back", value: 11 }
                   - { label: "12 · On a post, garden side, front", value: 12 }
                   - { label: "13 · On a post, wall side, back", value: 13 }

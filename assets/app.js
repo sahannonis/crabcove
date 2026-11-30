@@ -307,6 +307,7 @@ function build(){
   // ----- the only wall: the right side -----
   const WH=2.0;
   box('block',.2,WH,55.4, 10.85,WH/2,0); blockBox(10.75,11,-28,28);
+  wallVines(WH);
 
   buildKabana();
   buildGallery();
@@ -484,11 +485,9 @@ function buildGallery(){
   { const p=P[10], t=.15; if(p){ painting(p,9.05,GY+p.h/2*Math.cos(t),-6.0,-0.75,t); blockCircle(9.05,-6.0,.45); } }
   // slots 11-14: on the posts
   [[-1.84,-4.55,1],[-1.84,-0.9,1],[9.84,-4.55,-1],[9.84,-0.9,-1]].forEach(([x,z,s],i)=>{ const p=P[i+11]; if(p) painting(p,x,2.15,z,s*Math.PI/2); });
-  // pots along the platform edge, flag, curtain, basin
+  // pots along the platform edge, a tall plant in the corner, curtain, basin
   for(const z of [-7.3,-6.5,-5.7,-4.9]){ pot(2.55,z,.16,GY,false); for(let i=0;i<Math.round(16*Q)+6;i++) addLeaf(2.55+rr(-.2,.2),GY+rr(.35,.75),z+rr(-.2,.2),rr(.16,.24),pick(PAL.shrub)); }
-  cyl('metal',.02,.02,2.3,9.55,GY+1.15,-7.75,6);
-  const flag=new THREE.Mesh(new THREE.PlaneGeometry(.9,.45,8,1), std({side:THREE.DoubleSide, roughness:.9, map:tex(cnv(240,120,(g,w,h)=>{ g.fillStyle='#f7b718'; g.fillRect(0,0,w,h); g.fillStyle='#00534e'; g.fillRect(8,8,30,h-16); g.fillStyle='#eb7400'; g.fillRect(42,8,30,h-16); g.fillStyle='#8d153a'; g.fillRect(80,8,w-88,h-16); g.fillStyle='#f7b718'; g.beginPath(); g.ellipse(160,60,30,36,0,0,7); g.fill(); g.fillStyle='#8d153a'; g.beginPath(); g.ellipse(166,54,16,22,0,0,7); g.fill(); }),[1,1],true,true)}));
-  flag.position.set(9.55,GY+1.95,-7.3); flag.rotation.y=-Math.PI/2; flag.castShadow=true; scene.add(flag); FLAG=flag;
+  { const top=pot(9.5,-7.6,.2,GY,false); for(let i=0;i<Math.round(60*Q)+14;i++){ const a=R()*6.28,d=rr(0,.3); addLeaf(9.5+Math.cos(a)*d, top+rr(.1,1.1), -7.6+Math.sin(a)*d, rr(.22,.34), pick(PAL.shrub)); } blockCircle(9.5,-7.6,.3); }
   const cg=new THREE.PlaneGeometry(1.5,2.5,24,1); const cp=cg.attributes.position; for(let i=0;i<cp.count;i++) cp.setZ(i,Math.sin(cp.getX(i)*14)*.05); cg.computeVertexNormals();
   const curtain=new THREE.Mesh(cg,MAT.fabric); curtain.position.set(7.9,GY+1.25,-8.3); scene.add(curtain);
   box('plasterG',.5,.8,.5,9.85,GY+.4,-4.3); cyl('white',.2,.14,.12,9.85,GY+.86,-4.3,14);
@@ -658,7 +657,64 @@ function hammock(x,zA,zB,ph){
   fab.userData.h=h; HAMS.push(h); HAM_PICK.push(fab);
   blockBox(x-.42,x+.42,zM-l/2,zM+l/2);
 }
+/* creepers on the right-hand wall: patches climbing from the ground, some spilling over the top */
+function wallVines(WH){
+  const WX=10.74;
+  const patches=[[-25,2.6],[-19.5,3.2],[-13.5,2.4],[-8.2,3.6],[-4.6,3.0],[-0.9,3.4],[2.8,3.2],[6.6,3.8],[11.5,2.6],[16.5,3],[21.5,2.4],[25.8,2]];
+  for(const [zc,wid] of patches){
+    const stems=Math.round(wid*2.2);
+    for(let s=0;s<stems;s++){
+      let z=zc+rr(-wid/2,wid/2), y=0; const top=rr(1.2,WH+.12), pts=[new V3(WX,0,z)];
+      while(y<top){ y=Math.min(top,y+rr(.12,.22)); z+=rr(-.14,.14); pts.push(new V3(WX-rr(0,.015),y,z)); }
+      if(top>WH-.05){ pts.push(new V3(WX+.05,WH+.06,z+rr(-.1,.1))); pts.push(new V3(WX+.16,WH+.04,z+rr(-.15,.15))); }
+      push('vineStem', new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),pts.length*3,.009,4,false));
+      const n=Math.round(top*26*Q)+6;
+      for(let i=0;i<n;i++){ const p=pts[Math.floor(R()*pts.length)]; addLeaf(Math.min(p.x,WX)-rr(.01,.08), p.y+rr(-.08,.08), p.z+rr(-.14,.14), rr(.16,.26), pick(R()<.35?PAL.vine:PAL.pothos)); }
+    }
+    // a little hanging curtain where it reaches the top
+    for(let i=0;i<Math.round(wid*30*Q);i++) addLeaf(WX-rr(0,.06), WH-rr(0,.7)*Math.pow(R(),1.5), zc+rr(-wid/2,wid/2), rr(.16,.24), pick(PAL.vine));
+  }
+}
+/* the planting strip between the kabana and the wall */
+function wallBed(){
+  const X0=10.36, X1=10.73, Z0=-8.6, Z1=6.7;
+  brickLine([[X0,Z0],[X0,Z1]]);
+  box('soil',X1-X0,.04,Z1-Z0,(X0+X1)/2,.02,(Z0+Z1)/2);
+  blockBox(X0,X1,Z0,Z1);
+  for(let z=Z0+.3; z<Z1-.2; z+=rr(.45,.7)){
+    const x=(X0+X1)/2+rr(-.04,.04), kind=R();
+    if(kind<.3) shrub(x,z,rr(.2,.28),rr(.6,.95),PAL.redtip,0,'',PAL.redtip.concat(['#e0a43a','#c9643c']),false);       // crotons
+    else if(kind<.55) shrub(x,z,rr(.2,.27),rr(.5,.8),PAL.shrub,Math.round(rr(6,14)),pick(['#d8302a','#f2b134','#e04a8a']),null,false);
+    else if(kind<.8){ for(let i=0;i<Math.round(26*Q)+8;i++){ const a=R()*6.28,d=rr(0,.2); addLeaf(x+Math.cos(a)*d*.7, rr(.08,.55), z+Math.sin(a)*d, rr(.18,.3), pick(PAL.mangrove.concat(PAL.shrub))); } } // ferny clumps
+    else { for(let i=0;i<7;i++){ const a=R()*6.28, l=rr(.6,1.1); limb('stem',new V3(x,0,z),new V3(x+Math.cos(a)*.18,l,z+Math.sin(a)*.18),.012,.006); for(let k=0;k<5;k++) addLeaf(x+Math.cos(a)*.18*(.6+k*.1), l*(.6+k*.08), z+Math.sin(a)*.18*(.6+k*.1), rr(.14,.2), pick(['#7a2a3a','#9c3550','#5e2a3c','#b8495f'])); } } // cordyline
+  }
+}
+/* air plants hung from the side beams of the kabana, swaying a little */
+let AIR_MAT=null, AIR_TIP=null, AIR_SHELL=null;
+function airPlant(x,z,drop){
+  if(!AIR_MAT){ AIR_MAT=std({color:'#a8bea2', roughness:.75}); AIR_TIP=std({color:'#d8607a', roughness:.6}); AIR_SHELL=std({color:'#6b4a2e', roughness:.9}); }
+  const grp=new THREE.Group(); grp.position.set(x,EAVE,z); scene.add(grp);
+  const cord=new THREE.Mesh(new THREE.CylinderGeometry(.004,.004,drop,4).translate(0,-drop/2,0), MAT.rope); grp.add(cord);
+  const holder=R()<.5;
+  if(holder){ const sh=new THREE.Mesh(new THREE.SphereGeometry(.1,12,8,0,Math.PI*2,Math.PI/2,Math.PI/2).translate(0,-drop+.03,0), AIR_SHELL); sh.castShadow=true; grp.add(sh); }
+  const leaves=[], tips=[]; const n=20, base=-drop+(holder?.04:0), blush=R()<.45;
+  for(let i=0;i<n;i++){ const a=i/n*6.28+rr(-.2,.2), tilt=rr(.25,1.25), L=rr(.17,.28);
+    const g=new THREE.ConeGeometry(.011,L,4); g.translate(0,L/2,0); g.rotateZ(tilt); g.rotateY(a); g.translate(0,base,0);
+    (blush && i%3===0 ? tips : leaves).push(g); }
+  if(!holder){ for(let i=0;i<6;i++){ const a=R()*6.28, L=rr(.08,.15); const g=new THREE.ConeGeometry(.009,L*1.5,4); g.translate(0,-L*.75,0); g.rotateZ(rr(.2,.7)); g.rotateY(a); g.translate(0,base,0); leaves.push(g); } }
+  const m=new THREE.Mesh(mergeGeos(leaves),AIR_MAT); m.castShadow=true; grp.add(m);
+  if(tips.length) grp.add(new THREE.Mesh(mergeGeos(tips),AIR_TIP));
+  SWAY.push({o:grp, ph:R()*6, a:.05});
+}
+function airPlants(){
+  const bays=[-8.2,-4.55,-0.9,2.75,6.2];
+  for(const x of [-2.0,10.0]) for(let b=0;b<bays.length-1;b++){
+    const z0=bays[b]+.45, z1=bays[b+1]-.45, k=x<0?3:2;
+    for(let i=0;i<k;i++) airPlant(x+rr(-.05,.05), z0+(z1-z0)*(i+.5)/k+rr(-.15,.15), rr(.35,.9));
+  }
+}
 function buildVegetation(){
+  wallBed(); airPlants();
   initPlantMats();
   // the two big shade trees (bigger now, with strong side branches) and the two big mangrove trees on the north side of the path
   tree({x:TA[0],z:TA[1],h:9.6,r:6.0,tr:.6,off:[.9,0],n:1150,size:[.65,1.1],pal:PAL.tree,arms:[-HARM,HARM]});

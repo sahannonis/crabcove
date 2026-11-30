@@ -64,7 +64,7 @@ The **Sign In with GitHub** button needs a separate sign-in server, so use the t
 | 1–5 | Hanging from the back beam, left to right |
 | 6–8 | Leaning along the back, left to right |
 | 9 | The big one in front, on the bench |
-| 10 | Leaning at the side, by the flag |
+| 10 | Leaning at the side, by the wash basin |
 | 11–14 | On the posts |
 
 **Mark a painting as sold:** Change **Status** to **Sold**. It stays in the gallery with a Sold label, and its enquiry button turns off.
